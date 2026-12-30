@@ -3,11 +3,11 @@
 Leggi prima STATUS.md.
 
 ## Decisioni in attesa dell'utente
-- Licenza: MIT o GPL-3.0, prima di pubblicare.
-- GitHub: account, visibilità, identità dei commit. I commit locali usano un autore generico per non esporre l'email.
+- Licenza: pubblicato con MIT. GPL-3.0 resta possibile per le versioni future.
 - Fine della specifica, interrotta alla sezione 28.
 
 ## Da sapere
+- I commit usano l'email noreply di GitHub, impostata solo in questo repository.
 - `scripts/build.sh` ha un percorso alternativo senza `xcodebuild`. Quando Xcode funziona, verifica anche quello principale.
 - In sandbox la home reale è `PathTools.realHome`, non `NSHomeDirectory()`.
 - I test stanno in `/private/var`, che la policy vieta: usano `systemExceptions`, interno al modulo.

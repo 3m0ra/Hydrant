@@ -38,7 +38,7 @@ cat > "$app/Contents/Info.plist" <<'P'
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>Hydrant</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
-<key>CFBundleIdentifier</key><string>io.github.hydrant.Hydrant</string>
+<key>CFBundleIdentifier</key><string>io.github.3m0ra.Hydrant</string>
 <key>CFBundleName</key><string>Hydrant</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>0.1.0</string>

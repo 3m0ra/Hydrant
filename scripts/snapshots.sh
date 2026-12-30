@@ -8,7 +8,7 @@ scripts/build.sh debug >/dev/null 2>&1
 app=build/Snapshots.app; out=$PWD/build/snapshots
 rm -rf "$app"; mkdir -p "$app/Contents/MacOS" "$out"
 cp -R build/Hydrant.app/Contents/Resources "$app/Contents/"
-sed 's/io.github.hydrant.Hydrant/io.github.hydrant.snapshots/; s/<string>Hydrant</<string>Snapshots</' build/Hydrant.app/Contents/Info.plist > "$app/Contents/Info.plist"
+sed 's/io.github.3m0ra.Hydrant/io.github.3m0ra.snapshots/; s/<string>Hydrant</<string>Snapshots</' build/Hydrant.app/Contents/Info.plist > "$app/Contents/Info.plist"
 bin=$(swift build --package-path Packages/HydrantCore --show-bin-path)
 find Hydrant -name '*.swift' ! -name HydrantApp.swift > build/snapshot-sources.txt
 swiftc -swift-version 6 -module-name Snapshots -target arm64-apple-macos14.0 -I "$bin/Modules" \

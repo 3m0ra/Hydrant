@@ -7,4 +7,4 @@ Milestone: M2, app di base
 - Icona A adottata: app, DMG, catalogo di Xcode.
 - Verificato: test automatici, Cestino e ripristino in sandbox su un file sintetico, schermate fuori schermo.
 - Non verificato: uso a mano dell'app, scelta cartella dal pannello, build con Xcode, CI.
-- Pubblicazione su GitHub: non ancora fatta.
+- Codice pubblicato su https://github.com/3m0ra/Hydrant. Nessuna release da scaricare.

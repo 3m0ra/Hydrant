@@ -12,8 +12,8 @@ API documentata, veloce, non segue i link. Ha evitato la complessità di `getatt
 ## 4. Solo Cestino
 La prima versione non elimina mai in modo definitivo.
 
-## 5. Licenza MIT (da confermare)
-La specifica iniziale la preferisce; un appunto successivo suggerisce GPL-3.0. Va deciso prima della pubblicazione.
+## 5. Licenza MIT
+La specifica iniziale la preferisce; un appunto successivo suggerisce GPL-3.0. Pubblicato con MIT; si può cambiare per le versioni future, non per quelle già pubblicate.
 
 ## 6. Nome Hydrant
 Scelto dall'utente. Una ricerca non ha trovato app Mac di pulizia omonime. Esistono il pacchetto GNU Hydrant e marchi registrati "Hydrant" per bevande. Non è un parere legale.
