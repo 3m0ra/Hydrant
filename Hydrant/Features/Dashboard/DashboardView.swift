@@ -27,7 +27,11 @@ struct DashboardView: View {
             if model.scan.isRunning {
                 ScanStatusView()
             } else {
-                HStack {
+                HStack(spacing: 12) {
+                    Image(nsImage: NSApplication.shared.applicationIconImage)
+                        .resizable()
+                        .frame(width: 56, height: 56)
+                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
                         if let date = model.lastScan {
                             Text("Last analysis: \(date.formatted(.relative(presentation: .named)))").font(.headline)

@@ -1,8 +1,10 @@
 #!/bin/bash
-# Renders Brand SVG files to PNG with macOS itself. Usage: scripts/export-icons.sh
+# Renders Brand SVG files to PNG, and icon A to the app icon formats, with macOS itself. Usage: scripts/export-icons.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-mkdir -p build
+set=Hydrant/Resources/Assets.xcassets/AppIcon.appiconset
+iconset=build/AppIcon.iconset
+mkdir -p "$set" "$iconset"
 python3 Brand/Sources/generate.py
 cat > build/render.swift <<'S'
 import AppKit
@@ -23,6 +25,42 @@ for name in names {
 }
 let mono = NSImage(contentsOfFile: "Brand/Logo/hydrant-symbol-mono.svg")!
 save(bitmap(512, 512) { mono.draw(in: NSRect(x: 0, y: 0, width: 512, height: 512)) }, "Brand/Exports/hydrant-symbol-mono-512.png")
+// App icon: every size is drawn from the vector, never scaled down from a larger bitmap.
+let adopted = NSImage(contentsOfFile: "Brand/Sources/icon-a-flat.svg")!
+func icon(_ pixels: Int) -> NSBitmapImageRep {
+    bitmap(pixels, pixels) { adopted.draw(in: NSRect(x: 0, y: 0, width: pixels, height: pixels)) }
+}
+for points in [16, 32, 128, 256, 512] {
+    for scale in [1, 2] {
+        let name = "icon_\(points)x\(points)\(scale == 2 ? "@2x" : "").png"
+        save(icon(points * scale), "Hydrant/Resources/Assets.xcassets/AppIcon.appiconset/\(name)")
+        save(icon(points * scale), "build/AppIcon.iconset/\(name)")
+    }
+}
+save(icon(1024), "Brand/AppIcon/AppIcon-1024.png")
+let logo = NSImage(contentsOfFile: "Brand/Logo/hydrant-logo.svg")!
+save(bitmap(1024, 1024) { logo.draw(in: NSRect(x: 0, y: 0, width: 1024, height: 1024)) }, "Brand/Exports/hydrant-logo-1024.png")
+// Mock Dock, light and dark, plus the smallest sizes enlarged without smoothing.
+save(bitmap(1200, 620) {
+    for (row, white) in [(310.0, 0.90), (0.0, 0.12)] {
+        NSColor(white: white, alpha: 1).setFill(); NSRect(x: 0, y: row, width: 1200, height: 310).fill()
+        NSColor(white: white > 0.5 ? 1 : 0.24, alpha: 1).setFill()
+        NSBezierPath(roundedRect: NSRect(x: 40, y: row + 70, width: 560, height: 170), xRadius: 40, yRadius: 40).fill()
+        for i in 0..<4 {
+            let tile = NSRect(x: 60 + Double(i) * 130, y: row + 90, width: 130, height: 130)
+            if i == 1 { adopted.draw(in: tile) } else {
+                NSColor(white: white > 0.5 ? 0.82 : 0.4, alpha: 1).setFill()
+                NSBezierPath(roundedRect: tile.insetBy(dx: 12.7, dy: 12.7), xRadius: 23, yRadius: 23).fill()
+            }
+        }
+        NSGraphicsContext.current!.imageInterpolation = .none
+        for (i, size) in [32, 16].enumerated() {
+            let small = NSImage(size: NSSize(width: size, height: size)); small.addRepresentation(icon(size))
+            small.draw(in: NSRect(x: 650 + Double(i) * 270, y: row + 27, width: 256, height: 256))
+        }
+        NSGraphicsContext.current!.imageInterpolation = .high
+    }
+}, "Brand/Previews/app-icon.png")
 // Comparison: large, then Dock size on light and dark, then small sizes.
 save(bitmap(1500, 1010) {
     NSColor.white.setFill(); NSRect(x: 0, y: 0, width: 1500, height: 1010).fill()
@@ -40,4 +78,5 @@ save(bitmap(1500, 1010) {
 }, "Brand/Previews/variants.png")
 S
 swift build/render.swift
-echo "Exported to Brand/Exports and Brand/Previews"
+iconutil -c icns "$iconset" -o Brand/AppIcon/AppIcon.icns
+echo "Exported to Brand and to the asset catalog"

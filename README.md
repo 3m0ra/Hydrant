@@ -1,3 +1,5 @@
+<img src="Brand/AppIcon/AppIcon-1024.png" width="128" alt="Red fire hydrant, the Hydrant icon">
+
 # Hydrant
 
 A free, open source and private storage cleaner for macOS. Native Swift and SwiftUI, for Apple silicon.

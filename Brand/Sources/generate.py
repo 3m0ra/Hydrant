@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the three icon proposals as SVG, from original geometry. No external assets.
+"""Draws the adopted icon (A), the other two proposals and the logos as SVG, from original geometry. No external assets.
 
 Usage: python3 Brand/Sources/generate.py   (then scripts/export-icons.sh for the PNG files)"""
 import pathlib
@@ -25,8 +25,8 @@ def svg(body, defs=""):
 
 DOME = "M368 380C368 292 428 246 512 246S656 292 656 380Z"
 
-def variant_a():
-    """Flat: four tones, no gradients. The right half is in shade."""
+def variant_a(plate=PLATE):
+    """Flat: four tones, no gradients. The right half is in shade. This is the adopted icon."""
     s = rect(472, 188, 80, 52, 12, DEEP) + rect(444, 226, 136, 30, 12, RED)
     s += f'<path d="{DOME}" fill="{RED}"/>' + rect(384, 400, 256, 340, 0, RED)
     s += f'<path d="M548 248C612 258 656 304 656 380H548Z" fill="{DEEP}" opacity=".55"/>' + rect(548, 400, 92, 340, 0, DEEP, 'opacity=".55"')
@@ -35,7 +35,7 @@ def variant_a():
     s += "".join(f'<circle cx="{x}" cy="{y}" r="9" fill="{STEEL}"/>' for x, y in [(372, 388), (442, 388), (512, 388), (582, 388), (652, 388)])
     s += f'<circle cx="512" cy="556" r="92" fill="{DEEP}"/><circle cx="512" cy="550" r="78" fill="{HIGH}"/>' + poly(512, 550, 30, 5, DEEP)
     s += rect(326, 728, 372, 46, 14, RED) + rect(326, 760, 372, 14, 7, DEEP) + f'<circle cx="362" cy="745" r="9" fill="{STEEL}"/><circle cx="662" cy="745" r="9" fill="{STEEL}"/>' + rect(292, 774, 440, 62, 18, RED) + rect(292, 818, 440, 18, 9, DEEP)
-    return svg(PLATE + s)
+    return svg(plate + s)
 
 def gradient(name, stops, horizontal=True):
     axis = 'x1="0" y1="0" x2="1" y2="0"' if horizontal else 'x1="0" y1="0" x2="0" y2="1"'
@@ -100,5 +100,6 @@ def symbol():
 
 (OUT / "Logo").mkdir(exist_ok=True)
 for name, body in {"Sources/icon-a-flat": variant_a(), "Sources/icon-b-dimensional": variant_b(),
-                   "Sources/icon-c-vintage": variant_c(), "Logo/hydrant-symbol-mono": symbol()}.items():
+                   "Sources/icon-c-vintage": variant_c(), "Logo/hydrant-symbol-mono": symbol(),
+                   "Logo/hydrant-logo": variant_a(plate="")}.items():
     (OUT / f"{name}.svg").write_text(body)

@@ -23,3 +23,6 @@ Dieci categorie colorate non sono distinguibili per tutti. Lunghezza ed etichett
 
 ## 8. macOS 14 come minimo
 Serve per Observation e per le API SwiftUI usate.
+
+## 9. Icona A, piatta
+Scelta dall'utente il 30 dicembre 2026 tra tre proposte. B e C restano solo come sorgenti.

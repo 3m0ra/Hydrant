@@ -12,9 +12,9 @@ Un idrante americano rosso: solido, semplice, pronto quando serve.
 | Steel Gray | `#8E9297` |
 | Soft White | `#FAFAFA` |
 
-- `Brand/Sources`: script e SVG modificabili delle tre proposte.
-- `Brand/Logo`: simbolo a un colore.
+- `Brand/Sources`: script e SVG modificabili dell'icona adottata (A) e delle altre due proposte.
+- `Brand/Logo`: logo senza riquadro e simbolo a un colore.
 - `Brand/Exports`: PNG. `Brand/Previews`: confronto a varie dimensioni.
-- `Brand/AppIcon`: vuota finché l'icona non è scelta.
+- `Brand/AppIcon`: master a 1024 pixel e `AppIcon.icns`.
 
 Il rosso identifica il marchio. Non indica errori né azioni distruttive.

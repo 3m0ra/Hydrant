@@ -3,7 +3,6 @@
 Leggi prima STATUS.md.
 
 ## Decisioni in attesa dell'utente
-- Icona: A, B o C (`Brand/Previews/variants.png`).
 - Licenza: MIT o GPL-3.0, prima di pubblicare.
 - GitHub: account, visibilità, identità dei commit. I commit locali usano un autore generico per non esporre l'email.
 - Fine della specifica, interrotta alla sezione 28.

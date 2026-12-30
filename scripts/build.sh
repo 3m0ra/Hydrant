@@ -31,12 +31,13 @@ run swiftc "${flags[@]}" -swift-version 6 -parse-as-library -module-name Hydrant
 for catalog in Hydrant/Resources/*.xcstrings; do
     run xcrun xcstringstool compile "$catalog" --output-directory "$app/Contents/Resources"
 done
-[ -f Hydrant/Resources/AppIcon.icns ] && cp Hydrant/Resources/AppIcon.icns "$app/Contents/Resources/"
+cp Brand/AppIcon/AppIcon.icns "$app/Contents/Resources/"
 cat > "$app/Contents/Info.plist" <<'P'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>Hydrant</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleIdentifier</key><string>io.github.hydrant.Hydrant</string>
 <key>CFBundleName</key><string>Hydrant</string>
 <key>CFBundlePackageType</key><string>APPL</string>
