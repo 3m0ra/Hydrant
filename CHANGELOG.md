@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-## [0.9.0]
+## [0.9.0] - 2026-12-30
 
 ### Added
 - Folder analysis, with map, rings, folder tree, filters and Quick Look.

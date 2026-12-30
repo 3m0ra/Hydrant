@@ -4,7 +4,13 @@
 
 A free, open source and private storage cleaner for macOS. Native Swift and SwiftUI, for Apple silicon.
 
-> Version 0.9.0, not yet proven on many Macs. There is no release to download yet: build it from source.
+> Version 0.9.0. The engine and complete cleanup tasks are tested on synthetic files. The automated test of the windows has not completed yet, and the app has not been proven on many Macs.
+
+## Install
+
+1. Download `Hydrant-0.9.0.dmg` from [Releases](https://github.com/3m0ra/Hydrant/releases). It needs an Apple silicon Mac with macOS 14 or later.
+2. Open it and drag Hydrant to Applications.
+3. The first time, macOS says that it cannot verify the developer, because the app is not notarized. Open System Settings › Privacy & Security and choose Open Anyway. If you prefer, build it from source instead.
 
 ## What it does today
 
@@ -30,7 +36,7 @@ Needs macOS 14 or later and Xcode 16.
 scripts/build.sh release
 ```
 
-The app is in `build/Hydrant.app`. It is not notarized, so other Macs will ask for confirmation in System Settings › Privacy & Security. `scripts/check.sh` runs lint, tests, build and string checks.
+The app is in `build/Hydrant.app`. `scripts/check.sh` runs lint, tests, build and string checks.
 
 ## Documentation
 
