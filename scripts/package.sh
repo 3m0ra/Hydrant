@@ -1,0 +1,11 @@
+#!/bin/bash
+# Builds a release and wraps it in dist/Hydrant-<version>.dmg. Publishes nothing.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+scripts/build.sh release
+codesign --verify --strict build/Hydrant.app
+version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' build/Hydrant.app/Contents/Info.plist)
+stage=build/dmg; rm -rf "$stage"; mkdir -p "$stage" dist
+ditto build/Hydrant.app "$stage/Hydrant.app"; ln -s /Applications "$stage/Applications"; cp LICENSE "$stage/"
+hdiutil create -quiet -ov -volname Hydrant -srcfolder "$stage" -format UDZO "dist/Hydrant-$version.dmg"
+(cd dist && shasum -a 256 "Hydrant-$version.dmg" | tee "Hydrant-$version.dmg.sha256")

@@ -1,0 +1,25 @@
+# Decisioni
+
+## 1. App Sandbox attiva
+Il sistema garantisce ciò che l'app promette: niente rete, solo le cartelle scelte. Costo: non si possono usare `tmutil`, `docker` o `brew`, né leggere alcune cartelle protette. Se M4 lo richiede, se ne riparla.
+
+## 2. Nessuna dipendenza
+Bastano i framework di Apple.
+
+## 3. `fts(3)` per la scansione
+API documentata, veloce, non segue i link. Ha evitato la complessità di `getattrlistbulk`.
+
+## 4. Solo Cestino
+La prima versione non elimina mai in modo definitivo.
+
+## 5. Licenza MIT (da confermare)
+La specifica iniziale la preferisce; un appunto successivo suggerisce GPL-3.0. Va deciso prima della pubblicazione.
+
+## 6. Nome Hydrant
+Scelto dall'utente. Una ricerca non ha trovato app Mac di pulizia omonime. Esistono il pacchetto GNU Hydrant e marchi registrati "Hydrant" per bevande. Non è un parere legale.
+
+## 7. Barre in tinta unica
+Dieci categorie colorate non sono distinguibili per tutti. Lunghezza ed etichetta bastano.
+
+## 8. macOS 14 come minimo
+Serve per Observation e per le API SwiftUI usate.
