@@ -8,10 +8,15 @@ permissions:
 jobs:
   check:
     runs-on: macos-15
-    timeout-minutes: 45
-    # One job: free Macs are scarce, and a second one often never starts.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - run: scripts/check.sh
       - run: scripts/trial.sh
+  interface:
+    # Apple silicon runners are often all taken. Intel ones have their own queue.
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
       - run: scripts/ui-tests.sh

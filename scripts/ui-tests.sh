@@ -4,7 +4,7 @@
 # With `build` it only compiles the tests, which is safe anywhere.
 set -euo pipefail
 cd "$(dirname "$0")/.."; mkdir -p build
-common=(-project Hydrant.xcodeproj -scheme Hydrant -derivedDataPath build/DerivedData -destination 'platform=macOS,arch=arm64')
+common=(-project Hydrant.xcodeproj -scheme Hydrant -derivedDataPath build/DerivedData -destination 'platform=macOS,arch='"$(uname -m)")
 if [ "${1:-}" = build ]; then
     xcodebuild build-for-testing "${common[@]}" >build/ui-tests.txt 2>&1 || { grep -m10 "error:" build/ui-tests.txt; exit 1; }
     echo "UI tests compile"; exit 0
