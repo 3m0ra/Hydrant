@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: scripts/check.sh
+      - run: scripts/trial.sh
   interface:
     runs-on: macos-15
     timeout-minutes: 30

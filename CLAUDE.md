@@ -8,6 +8,7 @@ Leggi solo `docs/STATUS.md` e `docs/HANDOFF.md`, poi `scripts/project-status.sh`
 ## Comandi
 - `scripts/check.sh`: lint, test, build, stringhe. Obbligatorio prima di un commit.
 - `scripts/test.sh [safety]`, `scripts/build.sh [debug|release]`, `scripts/lint.sh`
+- `scripts/trial.sh`: prova completa con file finti, senza finestra. `scripts/ui-tests.sh`: solo CI
 - `scripts/snapshots.sh <cartella sintetica>`: schermate fuori schermo in `build/snapshots`
 - `scripts/benchmark.sh`, `scripts/export-icons.sh`, `scripts/package.sh`
 

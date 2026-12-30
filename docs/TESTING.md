@@ -3,6 +3,7 @@
 - `scripts/test.sh`: motore, su cartelle temporanee e con un Cestino simulato.
 - `scripts/snapshots.sh`: schermate da guardare, su dati sintetici.
 - `scripts/check-strings.py`: ogni testo in inglese e italiano.
+- `scripts/trial.sh`: compiti completi con la logica dell'app, senza finestra. Sposta file sintetici nel Cestino e li rimette a posto. Gira senza sandbox.
 - `scripts/ui-tests.sh`: usa l'app vera su dati sintetici, solo nella CI. `scripts/ui-tests.sh build` la compila soltanto.
 
 ## Benchmark dello scanner
