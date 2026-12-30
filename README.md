@@ -4,12 +4,14 @@
 
 A free, open source and private storage cleaner for macOS. Native Swift and SwiftUI, for Apple silicon.
 
-> Early development (0.1.0). There is no release to download yet.
+> Version 0.9.0, not yet proven on many Macs. There is no release to download yet: build it from source.
 
 ## What it does today
 
-- Shows what takes up space, with a zoomable disk map and a sortable table.
+- Shows what takes up space, as a map, rings, a folder tree or a sortable table.
 - Suggests caches, old logs, installers and developer, AI and media files you can remove, and explains the consequences.
+- Uninstalls apps together with the files that certainly belong to them, and finds leftovers of removed apps.
+- Shows disks, device backups, cloud folders and login items, for information only.
 - Finds large files and exact duplicates. One copy always stays.
 - Moves items to the Trash after a review, and can put them back.
 
@@ -28,7 +30,7 @@ Needs macOS 14 or later and Xcode 16.
 scripts/build.sh release
 ```
 
-The app is in `build/Hydrant.app`. `scripts/check.sh` runs lint, tests, build and string checks.
+The app is in `build/Hydrant.app`. It is not notarized, so other Macs will ask for confirmation in System Settings › Privacy & Security. `scripts/check.sh` runs lint, tests, build and string checks.
 
 ## Documentation
 

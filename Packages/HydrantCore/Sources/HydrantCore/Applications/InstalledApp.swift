@@ -23,11 +23,13 @@ public struct InstalledApp: Identifiable, Sendable, Hashable {
     public let uninstallerPath: String?
 
     public var isSystem: Bool { bundleID.map(BundleID.isSystem) ?? false }
+    /// Installer packages and the App Store leave apps in the hands of the system.
+    public var belongsToUser: Bool { snapshot.owner == getuid() }
     public var runsNatively: Bool { architectures.contains(.arm64) }
 
     /// The plan item for the bundle itself. The Safety Engine still has the last word.
     public var cleanupItem: CleanupItem? {
-        guard let bundleID, !isSystem else { return nil }
+        guard let bundleID, !isSystem, belongsToUser else { return nil }
         return CleanupItem(path: path, snapshot: snapshot, estimatedBytes: bytes, risk: .review,
                            reason: "reason.application", consequence: "consequence.application",
                            ownerBundleID: bundleID, purpose: .application(bundleID: bundleID))

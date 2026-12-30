@@ -2,10 +2,9 @@
 
 - **M0 Fondamenta**: fatto.
 - **M1 Motore e sicurezza**: fatto.
-- **M2 App di base**: in corso. Manca la prova a mano.
-- **M3 Applicazioni**: elenco, dati associati, disinstallazione, residui.
-- **M4 Sistema**: volumi e snapshot, cloud, elementi di login (informativi).
-- **M5 Rifinitura**: barra dei menu facoltativa, anelli, Quick Look, filtri, accessibilità.
-- **M6 Release 1.0**: DMG, documentazione, revisione di sicurezza completa.
-
-Identità visiva: icona A adottata.
+- **M2 App di base**: fatto.
+- **M3 Applicazioni**: fatto. Elenco, dati collegati, disinstallazione, residui.
+- **M4 Sistema**: fatto, solo informativo. Dischi, backup, cloud, elementi login.
+- **M5 Rifinitura**: fatto. Barra dei menu, anelli, albero, filtri, Quick Look, impostazioni.
+- **M6 Release**: 0.9.0 pronta in locale. Manca l'ok dell'utente per pubblicarla.
+- **1.0**: dopo l'uso reale della 0.9 e la correzione di ciò che emerge.

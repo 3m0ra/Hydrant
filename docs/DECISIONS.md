@@ -26,3 +26,15 @@ Serve per Observation e per le API SwiftUI usate.
 
 ## 9. Icona A, piatta
 Scelta dall'utente il 30 dicembre 2026 tra tre proposte. B e C restano solo come sorgenti.
+
+## 10. Disinstallazione solo per identificatore
+Il nome uguale non prova nulla. Si perde qualche residuo, non si perdono file altrui.
+
+## 11. I database dell'app non si rimuovono
+Un archivio di note o messaggi è un database: può essere l'unica copia. L'app lo mostra e lascia decidere nel Finder.
+
+## 12. Snapshot, cloud ed elementi login in sola lettura
+Le API pubbliche non bastano per intervenire dalla sandbox con garanzie. L'app spiega dove farlo in macOS. `evictUbiquitousItem` per iCloud è rimandata: non si può provare senza dati reali.
+
+## 13. Prima release 0.9.0
+La 1.0 aspetta l'uso su Mac reali, che i dati sintetici non sostituiscono.

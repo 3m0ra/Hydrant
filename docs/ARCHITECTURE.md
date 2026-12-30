@@ -5,6 +5,7 @@ Hydrant (SwiftUI)  →  AppModel  →  HydrantCore
                                     ├ FileSystem       fts, lstat, snapshot
                                     ├ Scanner          ScanTree, pausa, annullamento
                                     ├ StorageAnalyzer  categorie, regole, treemap
+                                    ├ Applications     app, dati collegati, residui, elementi login
                                     ├ DuplicateEngine  confronto esatto, cloni APFS
                                     ├ CleanupEngine    piano, report, ripristino
                                     ├ SafetyEngine     unico accesso in scrittura

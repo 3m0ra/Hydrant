@@ -11,4 +11,5 @@ Leggi prima STATUS.md.
 - `scripts/build.sh` usa Xcode. Se `xcodebuild` non parte compila con `swiftc`; in quel caso serve `sudo xcodebuild -runFirstLaunch`.
 - In sandbox la home reale è `PathTools.realHome`, non `NSHomeDirectory()`.
 - I test stanno in `/private/var`, che la policy vieta: usano `systemExceptions`, interno al modulo.
-- Le cartelle sintetiche per le prove a mano vanno in `.scratch/`, ignorata da Git.
+- `scripts/make-fixture.py .scratch/<nome>` crea una home finta. Nelle build di debug `HYDRANT_TEST_HOME` la fa usare all'app.
+- I test dell'interfaccia girano solo su GitHub: prendono il controllo dello schermo. I log sono privati, ma gli errori finiscono nelle annotazioni pubbliche.

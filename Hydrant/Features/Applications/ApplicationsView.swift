@@ -147,6 +147,8 @@ struct AppDetailView: View {
     @ViewBuilder private var notes: some View {
         if app.isSystem {
             Label("This app is part of macOS. Hydrant never removes it.", systemImage: "lock")
+        } else if !app.belongsToUser {
+            Label("macOS owns this app, as with the App Store and installer packages. Remove it from Finder, then look for its files in Leftovers.", systemImage: "info.circle")
         } else if app.hasSystemExtension {
             Label("This app installs a system extension. Remove it from the app itself or with the developer's uninstaller, or part of it would stay active.", systemImage: "exclamationmark.triangle")
         } else if app.hasPrivilegedHelper {
@@ -171,7 +173,7 @@ struct AppDetailView: View {
             Text("Selected: \(items.reduce(Int64(0)) { $0 + $1.estimatedBytes }.sizeText)").foregroundStyle(.secondary).monospacedDigit()
             Button("Review…") { model.review(items) }
                 .buttonStyle(.borderedProminent)
-                .disabled(items.isEmpty || (needsAccess && removesApp) || app.hasSystemExtension)
+                .disabled(items.isEmpty || (needsAccess && removesApp) || app.hasSystemExtension || !app.belongsToUser)
         }
         .padding(Spacing.medium)
     }

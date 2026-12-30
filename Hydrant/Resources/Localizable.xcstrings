@@ -4404,6 +4404,22 @@
         }
       }
     },
+    "macOS owns this app, as with the App Store and installer packages. Remove it from Finder, then look for its files in Leftovers.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS owns this app, as with the App Store and installer packages. Remove it from Finder, then look for its files in Leftovers."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa app appartiene a macOS, come quelle dell'App Store e dei pacchetti di installazione. Rimuovila dal Finder, poi cerca i suoi file in Residui."
+          }
+        }
+      }
+    },
     "macOS protects this folder, so its size is unknown. This is normal.": {
       "localizations": {
         "en": {

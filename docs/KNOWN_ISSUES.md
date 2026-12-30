@@ -8,3 +8,12 @@ macOS la protegge. Si svuota da Safari.
 
 ## Cloni APFS parziali
 Si riconoscono solo i cloni completi. Per file clonati e poi modificati lo spazio recuperabile è una stima per eccesso.
+
+## App di proprietà del sistema
+Le app installate con un pacchetto o dall'App Store appartengono a `root`: Hydrant lo segnala e non le sposta. Si rimuovono dal Finder o dal Launchpad.
+
+## Contenitori delle app
+macOS può chiedere un permesso o negare l'accesso a `~/Library/Containers`. In quel caso l'elemento risulta rifiutato.
+
+## Snapshot e versioni Homebrew
+Servono comandi o permessi che la sandbox non concede.
