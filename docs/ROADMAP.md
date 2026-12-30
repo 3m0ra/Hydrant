@@ -2,7 +2,7 @@
 
 - **M0 Fondamenta**: fatto.
 - **M1 Motore e sicurezza**: fatto.
-- **M2 App di base**: in corso. Mancano prova a mano e build con Xcode.
+- **M2 App di base**: in corso. Manca la prova a mano.
 - **M3 Applicazioni**: elenco, dati associati, disinstallazione, residui.
 - **M4 Sistema**: volumi e snapshot, cloud, elementi di login (informativi).
 - **M5 Rifinitura**: barra dei menu facoltativa, anelli, Quick Look, filtri, accessibilità.

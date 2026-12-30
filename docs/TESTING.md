@@ -3,7 +3,7 @@
 - `scripts/test.sh`: motore, su cartelle temporanee e con un Cestino simulato.
 - `scripts/snapshots.sh`: schermate da guardare, su dati sintetici.
 - `scripts/check-strings.py`: ogni testo in inglese e italiano.
-- Mancano test dell'interfaccia: richiedono Xcode funzionante.
+- Mancano test dell'interfaccia: da aggiungere con XCUITest.
 
 ## Benchmark dello scanner
 

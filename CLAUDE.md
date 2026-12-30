@@ -24,7 +24,7 @@ Leggi solo `docs/STATUS.md` e `docs/HANDOFF.md`, poi `scripts/project-status.sh`
 5. Sviluppo e test solo con dati sintetici. Mai scansionare la home reale.
 6. Nel repository niente percorsi, nomi, email, log o schermate reali.
 7. Nessuna schermata o pulsante finto: una sezione entra nella sidebar quando funziona.
-8. Push, release e modifiche pubbliche solo con l'ok dell'utente.
+8. Commit e push su `origin/main` (3m0ra/Hydrant) sono autorizzati dall'utente, sempre dopo `scripts/check.sh`. Push forzati, release e impostazioni del repository richiedono un ok ogni volta.
 
 ## Convenzioni
 - Codice e commenti in inglese, documenti in italiano. Con l'utente si parla italiano, in breve.
