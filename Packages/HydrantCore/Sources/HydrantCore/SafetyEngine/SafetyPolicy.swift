@@ -12,6 +12,17 @@ public enum SafetyDenial: String, Error, Sendable, Codable, CaseIterable {
     case containsProtectedItems, symbolicLinkInPath, notFound, changedSinceScan, notOwned, locked
     case cloudItem, applicationRunning, otherVolume, unsupportedType, survivorMissing, survivorDiffers
     case trashMismatch, permissionDenied, destinationOccupied
+    case systemApplication, systemExtension, bundleMismatch, userDocuments, applicationStillInstalled
+}
+
+/// What the user is doing. Places closed to a general cleanup open up only for the one app
+/// named here, and only at the exact locations its bundle identifier gives.
+public enum CleanupPurpose: Sendable, Hashable, Codable {
+    case general
+    /// The app bundle itself.
+    case application(bundleID: String)
+    /// Settings, caches and data named exactly after the app's bundle identifier.
+    case applicationData(bundleID: String)
 }
 
 /// Decides from a path alone whether an item may ever be moved. Pure and deterministic.
@@ -37,6 +48,14 @@ public struct SafetyPolicy: Sendable {
         .init("Library/Developer/CoreSimulator/Caches"),
         .init("Library/Application Support/Adobe/Common/Media Cache Files"),
         .init("Library/Application Support/Adobe/Common/Media Cache"),
+        .init("Library/Application Support/Code/Cache", removable: true),
+        .init("Library/Application Support/Code/CachedData", removable: true),
+        .init("Library/Application Support/Code/Code Cache", removable: true),
+        .init("Library/Application Support/Code/GPUCache", removable: true),
+        .init("Library/Application Support/Cursor/Cache", removable: true),
+        .init("Library/Application Support/Cursor/CachedData", removable: true),
+        .init("Library/Application Support/Cursor/Code Cache", removable: true),
+        .init("Library/Application Support/Cursor/GPUCache", removable: true),
         .init("Library/pnpm/store", removable: true),
         .init(".npm/_cacache", removable: true),
         .init(".cache/uv", removable: true),
@@ -86,6 +105,7 @@ public struct SafetyPolicy: Sendable {
 
     public let home: String
     public let authorizedRoots: [String]
+    let applicationFolders: [String]
     private let homeKey: String
     private let rootKeys: [String]
     private let systemExceptionKeys: [String]
@@ -95,7 +115,8 @@ public struct SafetyPolicy: Sendable {
     }
 
     /// `systemExceptions` lets tests place their fixtures in the temporary folder.
-    init(home: String, authorizedRoots: [String], systemExceptions: [String]) {
+    init(home: String, authorizedRoots: [String], systemExceptions: [String], applicationFolders: [String]? = nil) {
+        self.applicationFolders = applicationFolders ?? ["/Applications", home + "/Applications"]
         self.home = home
         self.authorizedRoots = authorizedRoots
         homeKey = PathTools.key(home)
@@ -104,10 +125,15 @@ public struct SafetyPolicy: Sendable {
     }
 
     /// Returns nil when the path is acceptable.
-    public func denial(for path: String) -> SafetyDenial? {
+    public func denial(for path: String, purpose: CleanupPurpose = .general) -> SafetyDenial? {
         guard path.hasPrefix("/"), path.count > 1, !path.utf8.contains(0) else { return .malformedPath }
         let components = path.dropFirst().split(separator: "/", omittingEmptySubsequences: false)
         guard !components.contains(where: { $0.isEmpty || $0 == "." || $0 == ".." }) else { return .malformedPath }
+        switch purpose {
+        case .general: break
+        case .application(let id): return applicationDenial(path, bundleID: id)
+        case .applicationData(let id): return applicationDataDenial(path, bundleID: id)
+        }
 
         let key = PathTools.key(path)
         if !systemExceptionKeys.contains(where: { PathTools.isInside(key, $0) }),
@@ -130,6 +156,25 @@ public struct SafetyPolicy: Sendable {
             if let denial = homeDenial(relative) { return denial }
         }
         return isRegenerable(path) ? nil : Self.protectedOutsideCaches(names)
+    }
+
+    /// Only an app directly inside an applications folder, or one folder below it.
+    private func applicationDenial(_ path: String, bundleID: String) -> SafetyDenial? {
+        guard BundleID.isValid(bundleID) else { return .bundleMismatch }
+        guard !BundleID.isSystem(bundleID) else { return .systemApplication }
+        let key = PathTools.key(path)
+        guard key.hasSuffix(".app"), let folder = applicationFolders.map(PathTools.key).first(where: { PathTools.isInside(key, $0) }),
+              key.dropFirst(folder.count + 1).split(separator: "/").count <= 2,
+              !(key as NSString).deletingLastPathComponent.contains(".app") else { return .systemLocation }
+        return rootKeys.contains { PathTools.isInside(key, $0) } ? nil : .outsideAuthorizedFolders
+    }
+
+    private func applicationDataDenial(_ path: String, bundleID: String) -> SafetyDenial? {
+        guard BundleID.isValid(bundleID) else { return .bundleMismatch }
+        guard !BundleID.isSystem(bundleID) else { return .systemApplication }
+        let key = PathTools.key(path)
+        guard AppDataPlace.all.contains(where: { $0.matches(key, home: homeKey, bundleID: bundleID) }) else { return .protectedLibrary }
+        return rootKeys.contains { PathTools.isInside(key, $0) } ? nil : .outsideAuthorizedFolders
     }
 
     /// Names that are refused wherever they appear, caches included.

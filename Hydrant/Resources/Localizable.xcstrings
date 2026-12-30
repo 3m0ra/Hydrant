@@ -20,6 +20,22 @@
         }
       }
     },
+    "%@ left on %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ left on %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ liberi su %@."
+          }
+        }
+      }
+    },
     "%@ used (%@)": {
       "localizations": {
         "en": {
@@ -364,6 +380,22 @@
         }
       }
     },
+    "All apps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All apps"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutte le app"
+          }
+        }
+      }
+    },
     "All types": {
       "localizations": {
         "en": {
@@ -392,6 +424,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Consenti"
+          }
+        }
+      }
+    },
+    "Allow access to the Applications folder, so that Hydrant can move apps to the Trash.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow access to the Applications folder, so that Hydrant can move apps to the Trash."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti l'accesso alla cartella Applicazioni, così Hydrant può spostare le app nel Cestino."
+          }
+        }
+      }
+    },
+    "Allow access to your home folder to see settings and data of this app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow access to your home folder to see settings and data of this app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti l'accesso alla cartella Inizio per vedere impostazioni e dati di questa app."
+          }
+        }
+      }
+    },
+    "Allow access to your home folder to see their size.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow access to your home folder to see their size."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti l'accesso alla cartella Inizio per vederne le dimensioni."
+          }
+        }
+      }
+    },
+    "Allow…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti…"
+          }
+        }
+      }
+    },
+    "Always analyze gently, to spare energy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always analyze gently, to spare energy"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analizza sempre con calma, per risparmiare energia"
           }
         }
       }
@@ -428,6 +540,22 @@
         }
       }
     },
+    "Any size": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any size"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qualsiasi dimensione"
+          }
+        }
+      }
+    },
     "Any time": {
       "localizations": {
         "en": {
@@ -440,6 +568,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Qualsiasi data"
+          }
+        }
+      }
+    },
+    "App data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App data"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dati dell'app"
           }
         }
       }
@@ -460,6 +604,22 @@
         }
       }
     },
+    "Apple silicon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple silicon"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple silicon"
+          }
+        }
+      }
+    },
     "Applications": {
       "localizations": {
         "en": {
@@ -472,6 +632,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Applicazioni"
+          }
+        }
+      }
+    },
+    "Apps whose files are never suggested": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps whose files are never suggested"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App i cui file non vengono mai proposti"
           }
         }
       }
@@ -524,6 +700,22 @@
         }
       }
     },
+    "Backup of %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup of %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup del %@"
+          }
+        }
+      }
+    },
     "Backups": {
       "localizations": {
         "en": {
@@ -536,6 +728,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Backup"
+          }
+        }
+      }
+    },
+    "Below": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Below"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sotto"
+          }
+        }
+      }
+    },
+    "Binary (1 GB = 1,024 MB)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binary (1 GB = 1,024 MB)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binarie (1 GB = 1.024 MB)"
+          }
+        }
+      }
+    },
+    "Cache": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache"
           }
         }
       }
@@ -700,6 +940,22 @@
         }
       }
     },
+    "Clear Filters": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Filters"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi filtri"
+          }
+        }
+      }
+    },
     "Clear History": {
       "localizations": {
         "en": {
@@ -748,6 +1004,54 @@
         }
       }
     },
+    "Cloud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud"
+          }
+        }
+      }
+    },
+    "Cloud folders are inside your home folder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud folders are inside your home folder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le cartelle cloud si trovano nella cartella Inizio."
+          }
+        }
+      }
+    },
+    "Comparing files with installed apps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparing files with installed apps"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confronto dei file con le app installate"
+          }
+        }
+      }
+    },
     "Could not be read": {
       "localizations": {
         "en": {
@@ -760,6 +1064,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non leggibile"
+          }
+        }
+      }
+    },
+    "Custom": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalizzata"
           }
         }
       }
@@ -792,6 +1112,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Database"
+          }
+        }
+      }
+    },
+    "Decimal, like Finder (1 GB = 1,000 MB)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decimal, like Finder (1 GB = 1,000 MB)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decimali, come nel Finder (1 GB = 1.000 MB)"
+          }
+        }
+      }
+    },
+    "Deleting a synced file removes it from every device. To free space here, choose Remove Download in Finder: the online copy stays. Hydrant never removes synced files.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting a synced file removes it from every device. To free space here, choose Remove Download in Finder: the online copy stays. Hydrant never removes synced files."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminare un file sincronizzato lo toglie da tutti i dispositivi. Per liberare spazio qui, nel Finder scegli Rimuovi download: la copia online resta. Hydrant non rimuove mai file sincronizzati."
           }
         }
       }
@@ -860,6 +1212,38 @@
         }
       }
     },
+    "Disk Utility lists them with View › Show APFS Snapshots.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk Utility lists them with View › Show APFS Snapshots."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utility Disco le elenca con Vista › Mostra istantanee APFS."
+          }
+        }
+      }
+    },
+    "Disks and Backups": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disks and Backups"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dischi e backup"
+          }
+        }
+      }
+    },
     "Documents": {
       "localizations": {
         "en": {
@@ -920,6 +1304,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Per esperti"
+          }
+        }
+      }
+    },
+    "Files of removed apps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files of removed apps"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File di app rimosse"
           }
         }
       }
@@ -1052,6 +1452,22 @@
         }
       }
     },
+    "For every user of this Mac": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For every user of this Mac"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per tutti gli utenti di questo Mac"
+          }
+        }
+      }
+    },
     "Forgets granted folders and history when you quit, and erases the history saved so far. Items moved to the Trash can then only be put back from Finder.": {
       "localizations": {
         "en": {
@@ -1068,6 +1484,38 @@
         }
       }
     },
+    "Free space is low": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free space is low"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo spazio libero è poco"
+          }
+        }
+      }
+    },
+    "Free space: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free space: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spazio libero: %@"
+          }
+        }
+      }
+    },
     "Freed on the disk so far": {
       "localizations": {
         "en": {
@@ -1080,6 +1528,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Liberati finora sul disco"
+          }
+        }
+      }
+    },
+    "From the App Store": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the App Store"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dall'App Store"
           }
         }
       }
@@ -1148,6 +1612,38 @@
         }
       }
     },
+    "Hydrant found no files that certainly belong to a removed app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hydrant found no files that certainly belong to a removed app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hydrant non ha trovato file che appartengano con certezza ad app rimosse."
+          }
+        }
+      }
+    },
+    "Hydrant found no iCloud Drive, Dropbox, Google Drive or OneDrive folder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hydrant found no iCloud Drive, Dropbox, Google Drive or OneDrive folder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hydrant non ha trovato cartelle di iCloud Drive, Dropbox, Google Drive o OneDrive."
+          }
+        }
+      }
+    },
     "Hydrant found no items it knows in this section.": {
       "localizations": {
         "en": {
@@ -1212,6 +1708,22 @@
         }
       }
     },
+    "If you use one of these apps from an external disk, keep its files.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you use one of these apps from an external disk, keep its files."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usi una di queste app da un disco esterno, conserva i suoi file."
+          }
+        }
+      }
+    },
     "Images": {
       "localizations": {
         "en": {
@@ -1228,6 +1740,22 @@
         }
       }
     },
+    "Installed Apps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed Apps"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App installate"
+          }
+        }
+      }
+    },
     "Installers and disk images": {
       "localizations": {
         "en": {
@@ -1240,6 +1768,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Installer e immagini disco"
+          }
+        }
+      }
+    },
+    "Intel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intel"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intel"
+          }
+        }
+      }
+    },
+    "Intel only": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intel only"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo Intel"
           }
         }
       }
@@ -1272,6 +1832,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gli elementi vanno nel Cestino. Lo spazio si libera solo quando lo svuoti."
+          }
+        }
+      }
+    },
+    "Its program is no longer on this Mac.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its program is no longer on this Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il suo programma non è più su questo Mac."
           }
         }
       }
@@ -1356,6 +1932,22 @@
         }
       }
     },
+    "Last cleanup: %@. Space is freed when you empty the Trash.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last cleanup: %@. Space is freed when you empty the Trash."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultima pulizia: %@. Lo spazio si libera quando svuoti il Cestino."
+          }
+        }
+      }
+    },
     "Leave Out": {
       "localizations": {
         "en": {
@@ -1388,6 +1980,22 @@
         }
       }
     },
+    "Leave Out of the Analysis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave Out of the Analysis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escludi dall'analisi"
+          }
+        }
+      }
+    },
     "Left out of the analysis": {
       "localizations": {
         "en": {
@@ -1404,6 +2012,38 @@
         }
       }
     },
+    "Leftovers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leftovers"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Residui"
+          }
+        }
+      }
+    },
+    "Leftovers are in your home folder, in Library.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leftovers are in your home folder, in Library."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I residui si trovano nella cartella Inizio, in Libreria."
+          }
+        }
+      }
+    },
     "Light": {
       "localizations": {
         "en": {
@@ -1416,6 +2056,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chiaro"
+          }
+        }
+      }
+    },
+    "Local snapshots": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local snapshots"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Istantanee locali"
           }
         }
       }
@@ -1448,6 +2104,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dimensione logica %1$@, su disco %2$@"
+          }
+        }
+      }
+    },
+    "Login Items": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Login Items"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elementi login"
+          }
+        }
+      }
+    },
+    "Logs": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logs"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log"
           }
         }
       }
@@ -1500,6 +2188,22 @@
         }
       }
     },
+    "Looks for files named after apps that are no longer on this Mac. Anything recent or uncertain is left out.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looks for files named after apps that are no longer on this Mac. Anything recent or uncertain is left out."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca i file che portano il nome di app non più presenti su questo Mac. Ciò che è recente o incerto resta fuori."
+          }
+        }
+      }
+    },
     "Low risk": {
       "localizations": {
         "en": {
@@ -1512,6 +2216,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Basso rischio"
+          }
+        }
+      }
+    },
+    "MB": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MB"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MB"
+          }
+        }
+      }
+    },
+    "Map": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappa"
+          }
+        }
+      }
+    },
+    "Map, rings or folder tree": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map, rings or folder tree"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappa, anelli o albero delle cartelle"
+          }
+        }
+      }
+    },
+    "Measuring cloud folders": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring cloud folders"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misurazione delle cartelle cloud"
           }
         }
       }
@@ -1544,6 +2312,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Media"
+          }
+        }
+      }
+    },
+    "Megabytes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megabytes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megabyte"
+          }
+        }
+      }
+    },
+    "Menu Bar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu Bar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra dei menu"
           }
         }
       }
@@ -1684,6 +2484,70 @@
         }
       }
     },
+    "Name or identifier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name or identifier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome o identificatore"
+          }
+        }
+      }
+    },
+    "Never Suggest Files of This App": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Never Suggest Files of This App"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non proporre mai i file di questa app"
+          }
+        }
+      }
+    },
+    "No app selected": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No app selected"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna app selezionata"
+          }
+        }
+      }
+    },
+    "No background items found": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No background items found"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun elemento in background"
+          }
+        }
+      }
+    },
     "No cleanups yet": {
       "localizations": {
         "en": {
@@ -1696,6 +2560,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ancora nessuna pulizia"
+          }
+        }
+      }
+    },
+    "No cloud folders": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cloud folders"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna cartella cloud"
           }
         }
       }
@@ -1732,6 +2612,22 @@
         }
       }
     },
+    "No identifier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No identifier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun identificatore"
+          }
+        }
+      }
+    },
     "No items to put back.": {
       "localizations": {
         "en": {
@@ -1744,6 +2640,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nessun elemento da ripristinare."
+          }
+        }
+      }
+    },
+    "No leftovers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No leftovers"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun residuo"
           }
         }
       }
@@ -1828,6 +2740,38 @@
         }
       }
     },
+    "Notifications are created on this Mac. macOS asks for your permission the first time.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are created on this Mac. macOS asks for your permission the first time."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le notifiche nascono su questo Mac. La prima volta macOS chiede il tuo permesso."
+          }
+        }
+      }
+    },
+    "Notify me when free space is low": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notify me when free space is low"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvisami quando lo spazio libero è poco"
+          }
+        }
+      }
+    },
     "OK": {
       "localizations": {
         "en": {
@@ -1860,6 +2804,38 @@
         }
       }
     },
+    "On this Mac: %lld files, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On this Mac: %lld files, %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su questo Mac: %lld file, %@"
+          }
+        }
+      }
+    },
+    "Only for you": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only for you"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo per te"
+          }
+        }
+      }
+    },
     "Only in the cloud": {
       "localizations": {
         "en": {
@@ -1876,6 +2852,22 @@
         }
       }
     },
+    "Only online: %lld files, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only online: %lld files, %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo online: %lld file, %@"
+          }
+        }
+      }
+    },
     "Open": {
       "localizations": {
         "en": {
@@ -1888,6 +2880,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apri"
+          }
+        }
+      }
+    },
+    "Open Disk Utility": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Disk Utility"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Utility Disco"
+          }
+        }
+      }
+    },
+    "Open Hydrant": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Hydrant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Hydrant"
+          }
+        }
+      }
+    },
+    "Open Login Items Settings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Login Items Settings"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri impostazioni Elementi login"
           }
         }
       }
@@ -1920,6 +2960,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Panoramica"
+          }
+        }
+      }
+    },
+    "Part of macOS.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Part of macOS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fa parte di macOS."
           }
         }
       }
@@ -1972,6 +3028,22 @@
         }
       }
     },
+    "Processor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processor"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processore"
+          }
+        }
+      }
+    },
     "Projects": {
       "localizations": {
         "en": {
@@ -2020,6 +3092,38 @@
         }
       }
     },
+    "Quick Look": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Look"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visualizzazione rapida"
+          }
+        }
+      }
+    },
+    "Quit Hydrant": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit Hydrant"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esci da Hydrant"
+          }
+        }
+      }
+    },
     "Read %@ of %@": {
       "localizations": {
         "en": {
@@ -2032,6 +3136,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Letti %1$@ di %2$@"
+          }
+        }
+      }
+    },
+    "Reading installed apps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading installed apps"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettura delle app installate"
           }
         }
       }
@@ -2064,6 +3184,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Si ricrea da solo quando serve."
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiorna"
           }
         }
       }
@@ -2128,6 +3264,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rimuovilo solo se sai a cosa serve."
+          }
+        }
+      }
+    },
+    "Removing apps needs access to their folder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removing apps needs access to their folder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per rimuovere le app serve l'accesso alla loro cartella."
           }
         }
       }
@@ -2212,6 +3364,22 @@
         }
       }
     },
+    "Rings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rings"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anelli"
+          }
+        }
+      }
+    },
     "Risk": {
       "localizations": {
         "en": {
@@ -2292,6 +3460,22 @@
         }
       }
     },
+    "Search for Leftovers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for Leftovers"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca residui"
+          }
+        }
+      }
+    },
     "Select %@": {
       "localizations": {
         "en": {
@@ -2320,6 +3504,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seleziona basso rischio"
+          }
+        }
+      }
+    },
+    "Select an app to see its files and remove it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select an app to see its files and remove it."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona un'app per vedere i suoi file e rimuoverla."
           }
         }
       }
@@ -2356,6 +3556,70 @@
         }
       }
     },
+    "Settings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impostazioni"
+          }
+        }
+      }
+    },
+    "Shared with other apps of the same developer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared with other apps of the same developer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condivisi con altre app dello stesso sviluppatore"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra"
+          }
+        }
+      }
+    },
+    "Show free space in the menu bar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show free space in the menu bar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra lo spazio libero nella barra dei menu"
+          }
+        }
+      }
+    },
     "Show in Finder": {
       "localizations": {
         "en": {
@@ -2388,6 +3652,22 @@
         }
       }
     },
+    "Similar name, link not certain": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Similar name, link not certain"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome simile, collegamento non certo"
+          }
+        }
+      }
+    },
     "Simulate": {
       "localizations": {
         "en": {
@@ -2416,6 +3696,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Simulazione: elementi spostati %1$lld, rifiutati %2$lld."
+          }
+        }
+      }
+    },
+    "Snapshots and other purgeable files: about %@, as estimated by macOS.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snapshots and other purgeable files: about %@, as estimated by macOS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Istantanee e altri file eliminabili: circa %@, secondo la stima di macOS."
           }
         }
       }
@@ -2468,6 +3764,38 @@
         }
       }
     },
+    "Starts by itself": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starts by itself"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si avvia da solo"
+          }
+        }
+      }
+    },
+    "Starts when needed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starts when needed"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si avvia quando serve"
+          }
+        }
+      }
+    },
     "Storage": {
       "localizations": {
         "en": {
@@ -2500,6 +3828,22 @@
         }
       }
     },
+    "System Settings shows apps that open at login.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Settings shows apps that open at login."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impostazioni di Sistema mostra le app che si aprono al login."
+          }
+        }
+      }
+    },
     "System and folders not analyzed": {
       "localizations": {
         "en": {
@@ -2512,6 +3856,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sistema e cartelle non analizzate"
+          }
+        }
+      }
+    },
+    "System services installed by apps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System services installed by apps"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servizi di sistema installati da app"
+          }
+        }
+      }
+    },
+    "The 1,000 largest matching files": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The 1,000 largest matching files"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I 1.000 file più grandi trovati"
           }
         }
       }
@@ -2532,6 +3908,38 @@
         }
       }
     },
+    "The app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'app"
+          }
+        }
+      }
+    },
+    "The developer provides an uninstaller for this app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The developer provides an uninstaller for this app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo sviluppatore fornisce un programma di disinstallazione per questa app."
+          }
+        }
+      }
+    },
     "The space is still in use. Empty the Trash in Finder when you are sure.": {
       "localizations": {
         "en": {
@@ -2544,6 +3952,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lo spazio è ancora occupato. Svuota il Cestino dal Finder quando sei sicuro."
+          }
+        }
+      }
+    },
+    "There are no device backups on this Mac.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no device backups on this Mac."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su questo Mac non ci sono backup di dispositivi."
+          }
+        }
+      }
+    },
+    "This app installs a system extension. Remove it from the app itself or with the developer's uninstaller, or part of it would stay active.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app installs a system extension. Remove it from the app itself or with the developer's uninstaller, or part of it would stay active."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa app installa un'estensione di sistema. Rimuovila dall'app stessa o con il programma dello sviluppatore, altrimenti una parte resterebbe attiva."
+          }
+        }
+      }
+    },
+    "This app is part of macOS. Hydrant never removes it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app is part of macOS. Hydrant never removes it."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa app fa parte di macOS. Hydrant non la rimuove mai."
+          }
+        }
+      }
+    },
+    "This app may have installed helpers with administrator rights. If the developer offers an uninstaller, prefer it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app may have installed helpers with administrator rights. If the developer offers an uninstaller, prefer it."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa app potrebbe aver installato componenti con diritti di amministratore. Se lo sviluppatore offre un programma di disinstallazione, usa quello."
           }
         }
       }
@@ -2580,6 +4052,38 @@
         }
       }
     },
+    "Time Machine and macOS updates keep snapshots on the disk. macOS deletes them by itself when space is needed, and does not let sandboxed apps list them.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time Machine and macOS updates keep snapshots on the disk. macOS deletes them by itself when space is needed, and does not let sandboxed apps list them."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time Machine e gli aggiornamenti di macOS conservano istantanee sul disco. macOS le elimina da solo quando serve spazio e non permette alle app in sandbox di elencarle."
+          }
+        }
+      }
+    },
+    "To delete a backup, connect the device or open Finder › device › Manage Backups. Hydrant never touches them.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To delete a backup, connect the device or open Finder › device › Manage Backups. Hydrant never touches them."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per eliminare un backup collega il dispositivo e apri Finder › dispositivo › Gestisci backup. Hydrant non li tocca mai."
+          }
+        }
+      }
+    },
     "Try a smaller size or another type.": {
       "localizations": {
         "en": {
@@ -2608,6 +4112,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tipo"
+          }
+        }
+      }
+    },
+    "Units": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Units"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unità di misura"
+          }
+        }
+      }
+    },
+    "Universal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Universal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Universale"
+          }
+        }
+      }
+    },
+    "Unknown": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sconosciuto"
           }
         }
       }
@@ -2644,6 +4196,22 @@
         }
       }
     },
+    "Version": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versione"
+          }
+        }
+      }
+    },
     "Video": {
       "localizations": {
         "en": {
@@ -2656,6 +4224,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video"
+          }
+        }
+      }
+    },
+    "View": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista"
           }
         }
       }
@@ -2708,6 +4292,38 @@
         }
       }
     },
+    "Window and web state": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Window and web state"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stato di finestre e web"
+          }
+        }
+      }
+    },
+    "With this on, Hydrant stays open after you close its window. It is off by default and never opens at login by itself.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With this on, Hydrant stays open after you close its window. It is off by default and never opens at login by itself."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se attivo, Hydrant resta aperto dopo che chiudi la finestra. È disattivato per impostazione predefinita e non si apre mai da solo al login."
+          }
+        }
+      }
+    },
     "You can put them back until you empty the Trash.": {
       "localizations": {
         "en": {
@@ -2720,6 +4336,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puoi ripristinarli finché non svuoti il Cestino."
+          }
+        }
+      }
+    },
+    "iPhone and iPad backups": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone and iPad backups"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup di iPhone e iPad"
           }
         }
       }
@@ -2752,6 +4384,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS non lo ha consentito. Non sono compresi nelle dimensioni."
+          }
+        }
+      }
+    },
+    "macOS does not tell apps what opens at login or what you turned off. System Settings has the complete list.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS does not tell apps what opens at login or what you turned off. System Settings has the complete list."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS non comunica alle app che cosa si apre al login né che cosa hai disattivato. L'elenco completo è in Impostazioni di Sistema."
+          }
+        }
+      }
+    },
+    "macOS protects this folder, so its size is unknown. This is normal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS protects this folder, so its size is unknown. This is normal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS protegge questa cartella, quindi la dimensione non è nota. È normale."
           }
         }
       }

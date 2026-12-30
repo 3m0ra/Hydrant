@@ -1,7 +1,10 @@
 import HydrantCore
+import QuickLook
 import SwiftUI
 
 struct DiskMapView: View {
+    enum Chart: String, CaseIterable { case map, rings, folders }
+
     @Environment(AppModel.self) private var model
     @State private var treeIndex = 0
     @State private var current = ScanTree.root
@@ -9,6 +12,14 @@ struct DiskMapView: View {
     @State private var search = ""
     @State private var rows: [DiskRow] = []
     @State private var order = [KeyPathComparator(\DiskRow.bytes, order: .reverse)]
+    @AppStorage("diskChart") private var chart = Chart.map
+    @State private var filter = LargeFileFilter(minimumBytes: 0)
+    @State private var months = 0
+    @State private var preview: URL?
+
+    /// With a filter on, the table lists matching files at any depth instead of the folder's items.
+    private var isFiltering: Bool { filter.kind != nil || filter.minimumBytes > 0 || months > 0 }
+    private struct Query: Equatable { let tree: ObjectIdentifier; let folder: ScanTree.Index; let filter: LargeFileFilter; let months: Int }
 
     private var tree: ScanTree? { model.trees.indices.contains(treeIndex) ? model.trees[treeIndex] : model.trees.first }
 
@@ -33,21 +44,66 @@ struct DiskMapView: View {
                 breadcrumb(tree)
                 Spacer()
                 ByteText(tree.allocatedSize(current)).foregroundStyle(.secondary)
+                Picker("View", selection: $chart) {
+                    Label("Map", systemImage: "square.grid.3x3.square").tag(Chart.map)
+                    Label("Rings", systemImage: "circle.circle").tag(Chart.rings)
+                    Label("Folders", systemImage: "list.bullet.indent").tag(Chart.folders)
+                }
+                .pickerStyle(.segmented).labelStyle(.iconOnly).labelsHidden().fixedSize()
+                .help("Map, rings or folder tree")
             }
             .padding(.horizontal, Spacing.medium).padding(.vertical, Spacing.small)
             Divider()
             VSplitView {
-                TreemapView(tree: tree, folder: current, selection: $selection, open: open)
+                Group {
+                    switch chart {
+                    case .map: TreemapView(tree: tree, folder: current, selection: $selection, open: open)
+                    case .rings: RingsView(tree: tree, folder: current, selection: $selection, open: open)
+                    case .folders: FolderTreeView(tree: tree, current: current, open: open)
+                    }
+                }
                     .frame(minHeight: 180, idealHeight: 300)
                     .padding(Spacing.small)
-                table(tree).frame(minHeight: 160)
+                VStack(spacing: 0) {
+                    filters
+                    table(tree)
+                }
+                .frame(minHeight: 200)
             }
             Divider()
             footer(tree)
         }
         .searchable(text: $search, prompt: "Filter this folder")
-        .task(id: ObjectIdentifier(tree)) { reload(tree) }
+        .task(id: Query(tree: ObjectIdentifier(tree), folder: current, filter: filter, months: months)) { await reload(tree) }
+        .quickLookPreview($preview)
         .onChange(of: order) { rows.sort(using: order) }
+    }
+
+    private var filters: some View {
+        HStack {
+            Picker("Type", selection: $filter.kind) {
+                Text("All types").tag(FileKind?.none)
+                ForEach(FileKind.allCases) { Text($0.title).tag(Optional($0)) }
+            }
+            Picker("At least", selection: $filter.minimumBytes) {
+                Text("Any size").tag(Int64(0))
+                ForEach([1, 10, 100, 1_000], id: \.self) { Text((Int64($0) * 1_000_000).sizeText).tag(Int64($0) * 1_000_000) }
+            }
+            Picker("Not modified for", selection: $months) {
+                Text("Any time").tag(0)
+                Text("6 months").tag(6)
+                Text("1 year").tag(12)
+                Text("2 years").tag(24)
+            }
+            Spacer()
+            if isFiltering {
+                Text(rows.count == 1000 ? "The 1,000 largest matching files" : "\(rows.count) files").foregroundStyle(.secondary)
+                Button("Clear Filters") { filter = LargeFileFilter(minimumBytes: 0); months = 0 }
+            }
+        }
+        .controlSize(.small)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.horizontal, Spacing.medium).padding(.vertical, Spacing.small)
     }
 
     private func breadcrumb(_ tree: ScanTree) -> some View {
@@ -67,8 +123,13 @@ struct DiskMapView: View {
         let visible = search.isEmpty ? rows : rows.filter { $0.name.localizedStandardContains(search) }
         return Table(visible, selection: $selection, sortOrder: $order) {
             TableColumn("Name", value: \.name) { row in
-                Label(row.name, systemImage: row.isFolder ? "folder" : "doc").lineLimit(1)
-                    .help(row.note ?? "")
+                Label {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(row.name).lineLimit(1)
+                        if isFiltering { PathText((tree.path(row.id) as NSString).deletingLastPathComponent) }
+                    }
+                } icon: { Image(systemName: row.isFolder ? "folder" : "doc") }
+                .help(row.note ?? "")
             }
             TableColumn("Modified", value: \.modified) {
                 Text($0.modified, format: .dateTime.day().month().year()).foregroundStyle(.secondary)
@@ -80,10 +141,16 @@ struct DiskMapView: View {
         }
         .contextMenu(forSelectionType: ScanTree.Index.self) { ids in
             if let only = ids.first, ids.count == 1, tree.isDirectory(only) { Button("Open") { open(only) } }
+            Button("Quick Look") { look(tree, ids) }.disabled(ids.count != 1)
             Button("Show in Finder") { ids.forEach { Finder.reveal(tree.path($0)) } }
+            Button("Leave Out of the Analysis") {
+                model.settings.excludedPaths = Array(Set(model.settings.excludedPaths + ids.map(tree.path))).sorted()
+            }
+            .disabled(!ids.allSatisfy { $0 != ScanTree.root && tree.isDirectory($0) })
         } primaryAction: { ids in
-            if let only = ids.first, ids.count == 1, tree.isDirectory(only) { open(only) }
+            if let only = ids.first, ids.count == 1 { if tree.isDirectory(only) { open(only) } else { look(tree, ids) } }
         }
+        .onKeyPress(.space) { look(tree, selection); return .handled }
     }
 
     private func footer(_ tree: ScanTree) -> some View {
@@ -108,12 +175,28 @@ struct DiskMapView: View {
         current = index
         selection = []
         search = ""
-        reload(tree)
+        if !isFiltering { rows = children(tree) }
     }
 
-    private func reload(_ tree: ScanTree) {
+    private func children(_ tree: ScanTree) -> [DiskRow] { tree.children(current).map { DiskRow(tree: tree, index: $0) }.sorted(using: order) }
+
+    private func reload(_ tree: ScanTree) async {
         if Int(current) >= tree.count { current = ScanTree.root }
-        rows = tree.children(current).map { DiskRow(tree: tree, index: $0) }.sorted(using: order)
+        guard isFiltering else { rows = children(tree); return }
+        var query = filter
+        query.minimumBytes = max(1, filter.minimumBytes)
+        query.modifiedBefore = months == 0 ? nil : Calendar.current.date(byAdding: .month, value: -months, to: Date())
+        let (folder, wanted) = (current, query)
+        let found = await Task.detached { tree.largeFiles(wanted, in: folder).map { DiskRow(tree: tree, index: $0) } }.value
+        guard !Task.isCancelled else { return }
+        rows = found.sorted(using: order)
+        selection = selection.intersection(rows.map(\.id))
+    }
+
+    /// Cloud-only files are skipped: a preview would download them.
+    private func look(_ tree: ScanTree, _ ids: Set<ScanTree.Index>) {
+        guard ids.count == 1, let index = ids.first, !tree.flags(index).contains(.cloudOnly) else { return }
+        preview = URL(fileURLWithPath: tree.path(index))
     }
 }
 
@@ -165,7 +248,7 @@ private struct TreemapView: View {
             .simultaneousGesture(SpatialTapGesture().onEnded { event in
                 selection = tile(at: event.location).map { [$0] } ?? []
             })
-            .help(hovered.map { "\(tree.name($0)) · \(tree.allocatedSize($0).formatted(.byteCount(style: .file)))" } ?? "")
+            .help(hovered.map { "\(tree.name($0)) · \(tree.allocatedSize($0).sizeText)" } ?? "")
             .onChange(of: proxy.size, initial: true) { layout(proxy.size) }
             .onChange(of: folder) { layout(proxy.size) }
             .onChange(of: ObjectIdentifier(tree)) { layout(proxy.size) }
@@ -196,7 +279,7 @@ private struct TreemapView: View {
         clipped.clip(to: Path(frame.insetBy(dx: 6, dy: 4)))
         clipped.draw(Text(tree.name(index)).font(.callout.weight(.medium)),
                      in: CGRect(x: frame.minX + 6, y: frame.minY + 5, width: frame.width - 12, height: 16))
-        clipped.draw(Text(tree.allocatedSize(index), format: .byteCount(style: .file)).font(.caption).foregroundStyle(.secondary),
+        clipped.draw(Text(tree.allocatedSize(index).sizeText).font(.caption).foregroundStyle(.secondary),
                      in: CGRect(x: frame.minX + 6, y: frame.minY + 21, width: frame.width - 12, height: 14))
     }
 }

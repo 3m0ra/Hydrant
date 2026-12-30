@@ -84,12 +84,14 @@ extension ScanTree {
                 let name = name(i)
                 if index == 0 {
                     // The scan may start inside one of the known folders.
-                    own = folders.filter { rootPath == $0.key || rootPath.hasPrefix($0.key + "/") }
+                    own = rootPath.hasPrefix("/Applications") ? .applications : folders.filter { rootPath == $0.key || rootPath.hasPrefix($0.key + "/") }
                         .max { $0.key.count < $1.key.count }?.value
                 } else if lastNames.contains(name), let match = folders[path(i)] {
                     own = match
                 } else if own == nil, name == "node_modules" || name == ".build" || name == "DerivedData" {
                     own = .development
+                } else if own == nil, name.hasSuffix(".app") {
+                    own = .applications
                 }
                 inherited[index] = own
             } else if node.allocated > 0 {
@@ -99,10 +101,16 @@ extension ScanTree {
         return totals
     }
 
-    public func largeFiles(_ filter: LargeFileFilter, limit: Int = 1000) -> [Index] {
+    /// Largest first. `folder` limits the search to what is inside it.
+    public func largeFiles(_ filter: LargeFileFilter, in folder: Index = root, limit: Int = 1000) -> [Index] {
         let ignored: Flags = [.directory, .symlink, .insidePackage, .repeatedHardLink]
         var result: [Index] = []
+        var inside = [Bool](repeating: folder == Self.root, count: folder == Self.root ? 0 : nodes.count)
         for (index, node) in nodes.enumerated() {
+            if !inside.isEmpty {
+                inside[index] = index == Int(folder) || (node.parent >= 0 && inside[Int(node.parent)])
+                guard inside[index] else { continue }
+            }
             guard node.allocated >= filter.minimumBytes, node.flags.isDisjoint(with: ignored) else { continue }
             let i = Index(index)
             if let limit = filter.modifiedBefore, modified(i) >= limit { continue }

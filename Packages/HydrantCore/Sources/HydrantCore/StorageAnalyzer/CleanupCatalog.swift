@@ -52,6 +52,7 @@ public struct CleanupRule: Sendable, Identifiable {
             .init("firefoxCache", .system, "Library/Caches/Firefox/Profiles/*/cache2", .folder, .low, owner: "org.mozilla.firefox"),
             .init("logs", .system, "Library/Logs", .files(["log", "txt", "gz", "old"]), .low, age: 30),
             .init("crashReports", .system, "Library/Logs/DiagnosticReports", .files(["ips", "crash", "diag", "spin", "hang"]), .low, age: 30),
+            .init("trash", .system, ".Trash", .folder, .review, analysisOnly: true),
             .init("installers", .system, "Downloads", .files(["dmg", "pkg", "mpkg", "xip"]), .review, age: 30),
             .init("oldArchives", .system, "Downloads", .files(["zip", "rar", "7z", "tar", "gz", "tgz"]), .review, age: 90),
             .init("partialDownloads", .system, "Downloads", .files(["crdownload", "part", "partial", "opdownload"]), .review, age: 7),
@@ -72,10 +73,22 @@ public struct CleanupRule: Sendable, Identifiable {
             .init("maven", .developer, ".m2/repository", .folder, .expert),
             .init("docker", .developer, "Library/Containers/com.docker.docker/Data/vms", .folder, .expert, analysisOnly: true),
 
+            .init("vscode", .developer, "Library/Application Support/Code/Cache", .folder, .review, owner: "com.microsoft.VSCode"),
+            .init("vscode", .developer, "Library/Application Support/Code/CachedData", .folder, .review, owner: "com.microsoft.VSCode"),
+            .init("vscode", .developer, "Library/Application Support/Code/Code Cache", .folder, .review, owner: "com.microsoft.VSCode"),
+            .init("vscode", .developer, "Library/Application Support/Code/GPUCache", .folder, .review, owner: "com.microsoft.VSCode"),
+            .init("cursor", .developer, "Library/Application Support/Cursor/Cache", .folder, .review, owner: "com.todesktop.230313mzl4w4u92"),
+            .init("cursor", .developer, "Library/Application Support/Cursor/CachedData", .folder, .review, owner: "com.todesktop.230313mzl4w4u92"),
+            .init("cursor", .developer, "Library/Application Support/Cursor/Code Cache", .folder, .review, owner: "com.todesktop.230313mzl4w4u92"),
+            .init("cursor", .developer, "Library/Application Support/Cursor/GPUCache", .folder, .review, owner: "com.todesktop.230313mzl4w4u92"),
+
             .init("ollama", .ai, ".ollama/models", .folder, .expert, analysisOnly: true),
             .init("huggingface", .ai, ".cache/huggingface/hub", .children, .expert),
             .init("lmstudio", .ai, ".lmstudio/models/*", .children, .expert),
             .init("lmstudio", .ai, ".cache/lm-studio/models/*", .children, .expert),
+
+            .init("comfyui", .ai, "ComfyUI/models/*", .children, .expert),
+            .init("comfyui", .ai, "Documents/ComfyUI/models/*", .children, .expert),
 
             .init("adobeMediaCache", .media, adobe + "Media Cache Files", .children, .review),
             .init("adobeMediaCache", .media, adobe + "Media Cache", .children, .review),

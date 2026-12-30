@@ -100,6 +100,10 @@ public enum PathTools {
 
     /// The real home folder. Inside the App Sandbox `NSHomeDirectory()` is the container.
     public static var realHome: String {
+        #if DEBUG
+        // Lets screenshots and trials use a synthetic home. Release builds ignore it.
+        if let fake = getenv("HYDRANT_TEST_HOME") { return String(cString: fake) }
+        #endif
         guard let entry = getpwuid(getuid()), let dir = entry.pointee.pw_dir else { return NSHomeDirectory() }
         return String(cString: dir)
     }

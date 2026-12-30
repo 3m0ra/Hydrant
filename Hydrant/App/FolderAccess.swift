@@ -38,15 +38,19 @@ final class FolderAccess {
         paths.contains { PathTools.realHome == $0 || PathTools.realHome.hasPrefix($0 + "/") }
     }
 
-    func requestFolder() {
+    func covers(_ path: String) -> Bool { paths.contains { path == $0 || path.hasPrefix($0 == "/" ? "/" : $0 + "/") } }
+
+    /// `folder` opens the panel on a folder a section needs; the choice stays with the user.
+    func requestFolder(_ folder: String? = nil) {
         let panel = NSOpenPanel()
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = true
         panel.showsHiddenFiles = false
-        panel.directoryURL = URL(fileURLWithPath: PathTools.realHome).deletingLastPathComponent()
+        panel.directoryURL = folder.map { URL(fileURLWithPath: $0) } ?? URL(fileURLWithPath: PathTools.realHome).deletingLastPathComponent()
         panel.prompt = String(localized: "Allow")
-        panel.message = String(localized: "Choose what Hydrant may analyze. Your home folder gives the most complete result.")
+        panel.message = folder != nil ? String(localized: "Allow access to the Applications folder, so that Hydrant can move apps to the Trash.")
+            : String(localized: "Choose what Hydrant may analyze. Your home folder gives the most complete result.")
         guard panel.runModal() == .OK else { return }
         grant(panel.urls)
     }

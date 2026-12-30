@@ -64,7 +64,7 @@ struct CleanupReviewSheet: View {
                 .help("Runs every safety check without moving anything.")
             Spacer()
             Button("Cancel") { if done == nil { dismiss() } else { control.cancel() } }.keyboardShortcut(.cancelAction)
-            Button("Move \(chosen.estimatedBytes.formatted(.byteCount(style: .file))) to Trash…") { isConfirming = true }
+            Button("Move \(chosen.estimatedBytes.sizeText) to Trash…") { isConfirming = true }
                 .buttonStyle(.borderedProminent)
                 .disabled(done != nil || chosen.items.isEmpty)
         }

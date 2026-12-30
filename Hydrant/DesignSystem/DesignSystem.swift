@@ -86,7 +86,7 @@ extension RiskLevel {
 struct ByteText: View {
     let bytes: Int64
     init(_ bytes: Int64) { self.bytes = bytes }
-    var body: some View { Text(bytes, format: .byteCount(style: .file)).monospacedDigit() }
+    var body: some View { Text(bytes.sizeText).monospacedDigit() }
 }
 
 /// Asks for a scan when a section has nothing to work on.
@@ -117,7 +117,7 @@ struct ScanStatusView: View {
             case .measuring(let progress):
                 // The number of files is unknown beforehand, so no invented percentage.
                 ProgressView().progressViewStyle(.linear)
-                Text("Measuring folders: \(progress.items) items, \(progress.allocatedBytes.formatted(.byteCount(style: .file)))")
+                Text("Measuring folders: \(progress.items) items, \(progress.allocatedBytes.sizeText)")
                     .monospacedDigit()
             case .examining(let done, let total):
                 ProgressView(value: Double(done), total: Double(max(total, 1)))
@@ -130,6 +130,35 @@ struct ScanStatusView: View {
         }
         .foregroundStyle(.secondary)
         .accessibilityElement(children: .contain)
+    }
+}
+
+extension Int64 {
+    /// Size in the unit chosen in Settings.
+    var sizeText: String { formatted(.byteCount(style: UserDefaults.standard.bool(forKey: "binaryUnits") ? .binary : .file)) }
+}
+
+/// Shown by sections that are useless without the home folder.
+struct NeedsHomeView: View {
+    @Environment(AppModel.self) private var model
+    let explanation: LocalizedStringKey
+    var body: some View {
+        ContentUnavailableView {
+            Label("Home folder needed", systemImage: "folder.badge.questionmark")
+        } description: {
+            Text(explanation)
+        } actions: {
+            Button("Add Folder…") { model.access.requestFolder() }
+        }
+    }
+}
+
+/// A path that gives way in the middle when space is short.
+struct PathText: View {
+    let path: String
+    init(_ path: String) { self.path = path }
+    var body: some View {
+        Text(path.abbreviatedPath).font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle).help(path.abbreviatedPath)
     }
 }
 

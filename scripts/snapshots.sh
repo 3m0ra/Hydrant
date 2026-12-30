@@ -1,5 +1,6 @@
 #!/bin/bash
-# Renders the main screens to build/snapshots, off screen. Usage: scripts/snapshots.sh <synthetic folder> [en|it]
+# Renders the main screens to build/snapshots, off screen. Usage: scripts/snapshots.sh <folder> [en|it]
+# The folder comes from scripts/make-fixture.py.
 # The images show this Mac's disk size: do not publish them without checking.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -13,5 +14,5 @@ bin=$(swift build --package-path Packages/HydrantCore --show-bin-path)
 find Hydrant -name '*.swift' ! -name HydrantApp.swift > build/snapshot-sources.txt
 swiftc -swift-version 6 -module-name Snapshots -target arm64-apple-macos14.0 -I "$bin/Modules" \
     @build/snapshot-sources.txt Tests/Snapshots/main.swift "$bin"/HydrantCore.build/*.o -o "$app/Contents/MacOS/Snapshots"
-"$app/Contents/MacOS/Snapshots" "$fixture" "$out" -AppleLanguages "($lang)" 2>/dev/null
+HYDRANT_TEST_HOME="$fixture/home" "$app/Contents/MacOS/Snapshots" "$fixture" "$out" -AppleLanguages "($lang)" 2>build/snapshot-log.txt
 ls "$out"

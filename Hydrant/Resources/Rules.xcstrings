@@ -1,6 +1,102 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "appData.cache.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app recreates it when needed."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'app la ricrea quando serve."
+          }
+        }
+      }
+    },
+    "appData.data.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "May contain things you made with the app. Check before removing it."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Può contenere cose create con l'app. Controlla prima di rimuoverla."
+          }
+        }
+      }
+    },
+    "appData.logs.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past activity records are lost."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si perdono le registrazioni delle attività passate."
+          }
+        }
+      }
+    },
+    "appData.settings.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app goes back to its initial settings."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'app torna alle impostazioni iniziali."
+          }
+        }
+      }
+    },
+    "appData.state.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app reopens without its previous windows."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'app si riapre senza le finestre precedenti."
+          }
+        }
+      }
+    },
+    "consequence.application": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app no longer opens. Putting it back from the Trash restores it."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'app non si apre più. Rimettendola a posto dal Cestino torna disponibile."
+          }
+        }
+      }
+    },
     "consequence.duplicate": {
       "extractionState": "manual",
       "localizations": {
@@ -48,6 +144,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'app che lo usa è aperta. Chiudila e riprova."
+          }
+        }
+      }
+    },
+    "denial.applicationStillInstalled": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app was not moved, so its files stay too."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'app non è stata spostata, quindi restano anche i suoi file."
+          }
+        }
+      }
+    },
+    "denial.bundleMismatch": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is no longer the app you selected."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è più l'app che avevi selezionato."
           }
         }
       }
@@ -426,6 +554,38 @@
         }
       }
     },
+    "denial.systemApplication": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app or file is part of macOS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa app o questo file fa parte di macOS."
+          }
+        }
+      }
+    },
+    "denial.systemExtension": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app has a system extension: remove it from the app itself."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'app ha un'estensione di sistema: rimuovila dall'app stessa."
+          }
+        }
+      }
+    },
     "denial.systemLocation": {
       "extractionState": "manual",
       "localizations": {
@@ -473,6 +633,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non è un normale file o cartella."
+          }
+        }
+      }
+    },
+    "denial.userDocuments": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It contains documents saved with this app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contiene documenti salvati con questa app."
+          }
+        }
+      }
+    },
+    "reason.appData": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Named exactly after the app's identifier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porta esattamente l'identificatore dell'app."
+          }
+        }
+      }
+    },
+    "reason.application": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You chose to remove this app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai scelto di rimuovere questa app."
           }
         }
       }
@@ -919,6 +1127,54 @@
         }
       }
     },
+    "rule.comfyui.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workflows that use it stop working until you download it again."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I flussi che lo usano smettono di funzionare finché non lo riscarichi."
+          }
+        }
+      }
+    },
+    "rule.comfyui.reason": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A model you downloaded for ComfyUI."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un modello scaricato per ComfyUI."
+          }
+        }
+      }
+    },
+    "rule.comfyui.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ComfyUI model"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modello di ComfyUI"
+          }
+        }
+      }
+    },
     "rule.crashReports.consequence": {
       "extractionState": "manual",
       "localizations": {
@@ -966,6 +1222,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Report di crash"
+          }
+        }
+      }
+    },
+    "rule.cursor.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recreated at the next launch, which may be slower. Settings and extensions stay."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si ricrea al prossimo avvio, che può essere più lento. Impostazioni ed estensioni restano."
+          }
+        }
+      }
+    },
+    "rule.cursor.reason": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporary files the editor keeps to start faster."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File temporanei che l'editor conserva per avviarsi più in fretta."
+          }
+        }
+      }
+    },
+    "rule.cursor.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor cache"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache di Cursor"
           }
         }
       }
@@ -1684,6 +1988,54 @@
         }
       }
     },
+    "rule.nodeModules.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before using the project again you must install its packages, which downloads them."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima di riusare il progetto dovrai reinstallare i pacchetti, scaricandoli di nuovo."
+          }
+        }
+      }
+    },
+    "rule.nodeModules.reason": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Packages of a project unchanged for at least 30 days. Its lockfile can restore them."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pacchetti di un progetto fermo da almeno 30 giorni. Il file di lock permette di ripristinarli."
+          }
+        }
+      }
+    },
+    "rule.nodeModules.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JavaScript packages (node_modules)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pacchetti JavaScript (node_modules)"
+          }
+        }
+      }
+    },
     "rule.npm.consequence": {
       "extractionState": "manual",
       "localizations": {
@@ -2092,6 +2444,54 @@
         }
       }
     },
+    "rule.pythonVenv.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You must create the environment again and download its packages. Packages added by hand and not listed are lost."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dovrai ricreare l'ambiente e riscaricare i pacchetti. Quelli aggiunti a mano e non elencati si perdono."
+          }
+        }
+      }
+    },
+    "rule.pythonVenv.reason": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Packages of a project unchanged for at least 30 days, listed in its requirements."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pacchetti di un progetto fermo da almeno 30 giorni, elencati nei suoi requisiti."
+          }
+        }
+      }
+    },
+    "rule.pythonVenv.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Python virtual environment"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambiente virtuale Python"
+          }
+        }
+      }
+    },
     "rule.resolveCache.consequence": {
       "extractionState": "manual",
       "localizations": {
@@ -2139,6 +2539,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cache di DaVinci Resolve"
+          }
+        }
+      }
+    },
+    "rule.rustTarget.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The next build compiles everything again."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prossima build ricompila tutto."
+          }
+        }
+      }
+    },
+    "rule.rustTarget.reason": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compiled files of a project unchanged for at least 30 days."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File compilati di un progetto fermo da almeno 30 giorni."
+          }
+        }
+      }
+    },
+    "rule.rustTarget.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rust build"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build di Rust"
           }
         }
       }
@@ -2245,6 +2693,54 @@
         }
       }
     },
+    "rule.swiftBuild.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The next build compiles everything again and may download dependencies."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prossima build ricompila tutto e può scaricare di nuovo le dipendenze."
+          }
+        }
+      }
+    },
+    "rule.swiftBuild.reason": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compiled files of a package unchanged for at least 30 days."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File compilati di un pacchetto fermo da almeno 30 giorni."
+          }
+        }
+      }
+    },
+    "rule.swiftBuild.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swift package build"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build di un pacchetto Swift"
+          }
+        }
+      }
+    },
     "rule.swiftpm.consequence": {
       "extractionState": "manual",
       "localizations": {
@@ -2296,6 +2792,54 @@
         }
       }
     },
+    "rule.trash.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty it from Finder: after that they cannot be put back."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svuotalo dal Finder: dopo non si possono più ripristinare."
+          }
+        }
+      }
+    },
+    "rule.trash.reason": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items you already moved to the Trash still take up space."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gli elementi già nel Cestino occupano ancora spazio."
+          }
+        }
+      }
+    },
+    "rule.trash.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trash"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cestino"
+          }
+        }
+      }
+    },
     "rule.uv.consequence": {
       "extractionState": "manual",
       "localizations": {
@@ -2343,6 +2887,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cache di uv"
+          }
+        }
+      }
+    },
+    "rule.vscode.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recreated at the next launch, which may be slower. Settings and extensions stay."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si ricrea al prossimo avvio, che può essere più lento. Impostazioni ed estensioni restano."
+          }
+        }
+      }
+    },
+    "rule.vscode.reason": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporary files the editor keeps to start faster."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File temporanei che l'editor conserva per avviarsi più in fretta."
+          }
+        }
+      }
+    },
+    "rule.vscode.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visual Studio Code cache"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache di Visual Studio Code"
+          }
+        }
+      }
+    },
+    "rule.webBuild.consequence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The next build recreates them and takes longer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prossima build li ricrea e richiede più tempo."
+          }
+        }
+      }
+    },
+    "rule.webBuild.reason": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files made by the build tools of a project unchanged for at least 30 days."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File creati dagli strumenti di build di un progetto fermo da almeno 30 giorni."
+          }
+        }
+      }
+    },
+    "rule.webBuild.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web build cache"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache di build web"
           }
         }
       }

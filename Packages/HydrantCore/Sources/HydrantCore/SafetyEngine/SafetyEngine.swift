@@ -15,7 +15,7 @@ struct SafetyEngine: Sendable {
 
     /// Every check that can be made without changing anything. Also used for dry runs.
     func verify(_ item: CleanupItem, control: ScanControl) throws {
-        if let denial = policy.denial(for: item.path) { throw denial }
+        if let denial = policy.denial(for: item.path, purpose: item.purpose) { throw denial }
         if let owner = item.ownerBundleID, runningApplications.isRunning(bundleIdentifier: owner) {
             throw SafetyDenial.applicationRunning
         }
@@ -32,7 +32,10 @@ struct SafetyEngine: Sendable {
         guard !current.isLocked else { throw SafetyDenial.locked }
         guard !current.isDataless, !FileManager.default.isUbiquitousItem(at: item.url) else { throw SafetyDenial.cloudItem }
 
-        if current.kind == .directory { try inspectContents(of: item.path, device: current.device, control: control) }
+        if case .application(let bundleID) = item.purpose { try verifyBundle(item.path, is: bundleID) }
+        if current.kind == .directory {
+            try inspectContents(of: item.path, purpose: item.purpose, device: current.device, control: control)
+        }
         if let survivor = item.survivor { try verifySurvivor(survivor, matches: item, control: control) }
     }
 
@@ -60,7 +63,7 @@ struct SafetyEngine: Sendable {
     /// Puts an item back only if it is the same one and nothing took its place.
     func restore(_ record: RestoreRecord) throws {
         guard let trashedPath = record.trashedPath else { throw SafetyDenial.permissionDenied }
-        if let denial = policy.denial(for: record.originalPath) { throw denial }
+        if let denial = policy.denial(for: record.originalPath, purpose: record.purpose ?? .general) { throw denial }
         let snapshot: FileSnapshot
         do { snapshot = try FileSnapshot(path: trashedPath) } catch { throw Self.translate(error) }
         guard snapshot.isSameObject(as: record.snapshot) else { throw SafetyDenial.changedSinceScan }
@@ -97,7 +100,18 @@ struct SafetyEngine: Sendable {
         return (descriptor, (path as NSString).lastPathComponent)
     }
 
-    private func inspectContents(of path: String, device: Int32, control: ScanControl) throws {
+    /// The bundle must still be the app the user chose, and must not leave a system extension behind.
+    private func verifyBundle(_ path: String, is bundleID: String) throws {
+        guard let found = AppInspector.bundleIdentifier(at: path), found.lowercased() == bundleID.lowercased() else {
+            throw SafetyDenial.bundleMismatch
+        }
+        guard (try? FileSnapshot(path: path + "/Contents/Library/SystemExtensions")) == nil else {
+            throw SafetyDenial.systemExtension
+        }
+    }
+
+    private func inspectContents(of path: String, purpose: CleanupPurpose, device: Int32, control: ScanControl) throws {
+        let isBundle = if case .application = purpose { true } else { false }
         let regenerable = policy.isRegenerable(path)
         var ticks = 0
         do {
@@ -109,6 +123,13 @@ struct SafetyEngine: Sendable {
                 guard entry.event != .inaccessible else { throw SafetyDenial.containsProtectedItems }
                 guard entry.status.st_dev == device else { throw SafetyDenial.otherVolume }
                 if entry.status.st_flags & FileFlag.dataless != 0 { throw SafetyDenial.cloudItem }
+                let inner = purpose == .general ? "" : PathTools.key(String(entry.path.dropFirst(path.count + 1)))
+                // What the developer shipped, certificates included, leaves with the app.
+                if isBundle, inner == "contents" || inner.hasPrefix("contents/") { return .proceed }
+                // Sandboxed apps keep the documents made by the user here.
+                if inner.hasPrefix("data/documents/"), entry.event != .directory {
+                    throw SafetyDenial.userDocuments
+                }
                 let names = [PathTools.key(entry.name)]
                 if SafetyPolicy.alwaysProtected(names) != nil
                     || (!regenerable && SafetyPolicy.protectedOutsideCaches(names) != nil) {

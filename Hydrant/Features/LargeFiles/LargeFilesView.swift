@@ -1,4 +1,5 @@
 import HydrantCore
+import QuickLook
 import SwiftUI
 
 struct LargeFilesView: View {
@@ -17,6 +18,7 @@ struct LargeFilesView: View {
     @State private var selection = Set<Row.ID>()
     @State private var kind: FileKind?
     @State private var months = 0
+    @State private var preview: URL?
     @State private var order = [KeyPathComparator(\Row.bytes, order: .reverse)]
 
     private struct Query: Equatable { let scan: Date?; let megabytes: Int; let kind: FileKind?; let months: Int }
@@ -32,9 +34,7 @@ struct LargeFilesView: View {
         @Bindable var settings = model.settings
         return VStack(spacing: 0) {
             HStack {
-                Picker("At least", selection: $settings.largeFileMB) {
-                    ForEach([100, 500, 1_000, 5_000, 10_000], id: \.self) { Text(Int64($0) * 1_000_000, format: .byteCount(style: .file)).tag($0) }
-                }
+                SizeThresholdPicker(title: "At least", megabytes: $settings.largeFileMB).fixedSize()
                 Picker("Type", selection: $kind) {
                     Text("All types").tag(FileKind?.none)
                     ForEach(FileKind.allCases) { Text($0.title).tag(Optional($0)) }
@@ -81,8 +81,11 @@ struct LargeFilesView: View {
             TableColumn("On disk", value: \.bytes) { ByteText($0.bytes) }.width(min: 80, ideal: 100, max: 130)
         }
         .contextMenu(forSelectionType: Row.ID.self) { ids in
+            Button("Quick Look") { look(ids) }.disabled(ids.count != 1)
             Button("Show in Finder") { ids.forEach(Finder.reveal) }
-        }
+        } primaryAction: { look($0) }
+        .onKeyPress(.space) { look(selection); return .handled }
+        .quickLookPreview($preview)
     }
 
     private var footer: some View {
@@ -99,6 +102,13 @@ struct LargeFilesView: View {
             Button("Review…") { model.review(items) }.disabled(items.isEmpty)
         }
         .padding(Spacing.medium)
+    }
+
+    /// Cloud-only files are skipped: a preview would download them.
+    private func look(_ ids: Set<Row.ID>) {
+        guard ids.count == 1, let row = rows.first(where: { ids.contains($0.id) }), model.trees.indices.contains(row.tree),
+              !model.trees[row.tree].flags(row.index).contains(.cloudOnly) else { return }
+        preview = URL(fileURLWithPath: row.id)
     }
 
     private func reload() async {
@@ -118,6 +128,32 @@ struct LargeFilesView: View {
         guard !Task.isCancelled else { return }
         rows = found.sorted(using: order)
         selection = selection.intersection(rows.map(\.id))
+    }
+}
+
+/// Common thresholds, or any number of megabytes.
+struct SizeThresholdPicker: View {
+    let title: LocalizedStringKey
+    @Binding var megabytes: Int
+    @State private var isCustom = false
+    private static let presets = [100, 500, 1_000, 5_000, 10_000]
+
+    var body: some View {
+        HStack {
+            Picker(title, selection: Binding(get: { isCustom ? 0 : megabytes }, set: { value in
+                isCustom = value == 0
+                if value > 0 { megabytes = value }
+            })) {
+                ForEach(Self.presets, id: \.self) { Text((Int64($0) * 1_000_000).sizeText).tag($0) }
+                Text("Custom").tag(0)
+            }
+            if isCustom {
+                TextField("Megabytes", value: Binding(get: { megabytes }, set: { megabytes = min(max($0, 1), 10_000_000) }), format: .number)
+                    .labelsHidden().frame(width: 70).multilineTextAlignment(.trailing)
+                Text("MB")
+            }
+        }
+        .onAppear { isCustom = !Self.presets.contains(megabytes) }
     }
 }
 

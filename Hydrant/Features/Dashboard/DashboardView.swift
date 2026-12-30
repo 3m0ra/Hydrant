@@ -58,7 +58,9 @@ struct DashboardView: View {
             GridRow {
                 figure("Removable, low risk", low, "Recreated automatically when needed.")
                 figure("Removable, to review", review, "Check that you no longer need it.")
-                figure("Moved to the Trash so far", moved, "Space is freed when you empty the Trash.")
+                figure("Moved to the Trash so far", moved, model.historyEntries.first.map {
+                    "Last cleanup: \($0.date.formatted(.relative(presentation: .named))). Space is freed when you empty the Trash."
+                } ?? "Space is freed when you empty the Trash.")
             }
         }
     }
@@ -98,7 +100,7 @@ struct DashboardView: View {
     }
 }
 
-private struct DiskCard: View {
+struct DiskCard: View {
     let volume: VolumeInfo
     var body: some View {
         Card {
@@ -106,7 +108,7 @@ private struct DiskCard: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(volume.name).font(.headline)
                     Spacer()
-                    Text("\(volume.available.formatted(.byteCount(style: .file))) free of \(volume.total.formatted(.byteCount(style: .file)))")
+                    Text("\(volume.available.sizeText) free of \(volume.total.sizeText)")
                         .monospacedDigit()
                 }
                 GeometryReader { proxy in
@@ -118,10 +120,10 @@ private struct DiskCard: View {
                 .frame(height: 10)
                 .accessibilityHidden(true)
                 HStack {
-                    Text("\(volume.used.formatted(.byteCount(style: .file))) used (\(volume.usedFraction.formatted(.percent.precision(.fractionLength(0)))))")
+                    Text("\(volume.used.sizeText) used (\(volume.usedFraction.formatted(.percent.precision(.fractionLength(0)))))")
                     if volume.purgeable > 0 {
                         Spacer()
-                        Text("macOS can free about \(volume.purgeable.formatted(.byteCount(style: .file))) more by itself")
+                        Text("macOS can free about \(volume.purgeable.sizeText) more by itself")
                             .help("An estimate made by macOS. It includes local snapshots and purgeable caches.")
                     }
                 }

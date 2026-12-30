@@ -40,7 +40,7 @@ struct DuplicatesView: View {
         VStack(spacing: Spacing.medium) {
             if progress.totalBytes > 0 {
                 ProgressView(value: Double(min(progress.comparedBytes, progress.totalBytes)), total: Double(progress.totalBytes))
-                Text("Read \(progress.comparedBytes.formatted(.byteCount(style: .file))) of \(progress.totalBytes.formatted(.byteCount(style: .file)))")
+                Text("Read \(progress.comparedBytes.sizeText) of \(progress.totalBytes.sizeText)")
                     .monospacedDigit()
             } else {
                 ProgressView().progressViewStyle(.linear)
@@ -73,12 +73,12 @@ struct DuplicatesView: View {
                     }
                 } header: {
                     HStack {
-                        Text("\(group.files.count) copies of \(group.fileSize.formatted(.byteCount(style: .file)))")
+                        Text("\(group.files.count) copies of \(group.fileSize.sizeText)")
                         Spacer()
                         if group.sharesStorage {
                             Text("Some copies already share space").help("APFS clones take up space only once.")
                         }
-                        Text("Recoverable: \(group.recoverableBytes.formatted(.byteCount(style: .file)))")
+                        Text("Recoverable: \(group.recoverableBytes.sizeText)")
                     }
                 }
             }

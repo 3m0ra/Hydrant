@@ -37,8 +37,34 @@ final class Fixture: Sendable {
         return path
     }
 
+    /// A minimal app bundle. `folder` is relative to the fixture, next to the fake home.
+    @discardableResult
+    func app(_ name: String, id: String, in folder: String = "Applications", extra: [String] = []) throws -> String {
+        let path = base + "/" + folder + "/" + name + ".app"
+        try FileManager.default.createDirectory(atPath: path + "/Contents/MacOS", withIntermediateDirectories: true)
+        let info: [String: Any] = ["CFBundleIdentifier": id, "CFBundleExecutable": name, "CFBundleShortVersionString": "1.2"]
+        try PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0)
+            .write(to: URL(fileURLWithPath: path + "/Contents/Info.plist"))
+        // Header of a universal binary: arm64 and x86_64.
+        var header = Data([0xCA, 0xFE, 0xBA, 0xBE, 0, 0, 0, 2, 1, 0, 0, 0x0C] + [UInt8](repeating: 0, count: 16) + [1, 0, 0, 7])
+        header.append(Data(repeating: 0, count: 5000))
+        try header.write(to: URL(fileURLWithPath: path + "/Contents/MacOS/" + name))
+        for item in extra {
+            let target = path + "/" + item
+            try FileManager.default.createDirectory(atPath: (target as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
+            try Data("x".utf8).write(to: URL(fileURLWithPath: target))
+        }
+        return path
+    }
+
+    func age(_ relative: String, days: Double) throws {
+        try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSinceNow: -days * 86_400)],
+                                              ofItemAtPath: home + "/" + relative)
+    }
+
     func policy(roots: [String]? = nil) -> SafetyPolicy {
-        SafetyPolicy(home: home, authorizedRoots: roots ?? [home], systemExceptions: [base])
+        SafetyPolicy(home: home, authorizedRoots: roots ?? [home, base + "/Applications"], systemExceptions: [base],
+                     applicationFolders: [base + "/Applications", home + "/Applications"])
     }
 
     func safety(running: Set<String> = [], trash: (any TrashMoving)? = nil) -> SafetyEngine {

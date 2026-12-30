@@ -1,6 +1,7 @@
 import AppKit
 import HydrantCore
 import Observation
+import UserNotifications
 
 /// State shared by all sections. Results live in memory only.
 @MainActor @Observable
@@ -32,7 +33,16 @@ final class AppModel {
     private(set) var duplicates: [DuplicateGroup]?
     private(set) var duplicateProgress: DuplicateProgress?
 
+    /// Replaced by synthetic folders when screenshots are made.
+    var appFolders = ["/Applications"]
+    var backgroundFolders = BackgroundItems.folders(home: PathTools.realHome)
+    private(set) var apps: [InstalledApp]?
+    private(set) var leftovers: [Leftover]?
+    private(set) var isLoadingApps = false
+    private(set) var isFindingLeftovers = false
+
     private var control: ScanControl?
+    private var hasWarned = false
 
     init() {
         access = FolderAccess(isPrivate: settings.privateMode)
@@ -49,6 +59,36 @@ final class AppModel {
             try? await history.removeEntries(olderThan: Date(timeIntervalSinceNow: -Double(settings.historyDays) * 86_400))
         }
         historyEntries = await history.entries()
+    }
+
+    // MARK: - Menu bar
+
+    /// Runs only while the menu bar item is on.
+    func watchFreeSpace() async {
+        while !Task.isCancelled {
+            refreshVolume()
+            await warnIfNeeded()
+            try? await Task.sleep(for: .seconds(900), tolerance: .seconds(120))
+        }
+    }
+
+    func enableLowSpaceWarning() async {
+        do {
+            settings.warnLowSpace = try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
+            if settings.warnLowSpace { await warnIfNeeded() }
+        } catch { show(error: error) }
+    }
+
+    /// Once each time the space drops below the limit, not every time it is checked.
+    private func warnIfNeeded() async {
+        guard settings.showMenuBar, settings.warnLowSpace, let volume else { return }
+        guard volume.available < Int64(settings.lowSpaceGB) * 1_000_000_000 else { hasWarned = false; return }
+        guard !hasWarned else { return }
+        hasWarned = true
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "Free space is low")
+        content.body = String(localized: "\(volume.available.sizeText) left on \(volume.name).")
+        try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "lowSpace", content: content, trigger: nil))
     }
 
     func refreshVolume() { volume = VolumeInfo.current(for: PathTools.realHome) }
@@ -73,7 +113,10 @@ final class AppModel {
         duplicates = nil
         let roots = access.distinctPaths
         let excluded = Set(settings.excludedPaths)
-        let options = ScanOptions(excludedPaths: excluded.union(SafetyPolicy.privateFolders(home: PathTools.realHome)))
+        let options = ScanOptions(
+            excludedPaths: excluded.union(SafetyPolicy.privateFolders(home: PathTools.realHome)),
+            gentle: settings.alwaysGentle || ProcessInfo.processInfo.isLowPowerModeEnabled)
+        let excludedApps = Set(settings.excludedApps.map { $0.lowercased() })
         let policy = policy
 
         Task {
@@ -96,12 +139,14 @@ final class AppModel {
                     measured.append(tree)
                 }
                 scan = .examining(done: 0, total: 1)
-                let found = try await CleanupScanner(policy: policy).scan(excluding: excluded, control: control) { done, total in
+                var found = try await CleanupScanner(policy: policy).scan(excluding: excluded, control: control) { done, total in
                     Task { @MainActor in
                         guard case .examining = self.scan, self.control === control else { return }
                         self.scan = .examining(done: done, total: total)
                     }
                 }
+                for tree in measured { found += try await ProjectArtifacts.find(in: tree, policy: policy, control: control) }
+                found.removeAll { excludedApps.contains($0.ownerBundleID?.lowercased() ?? "") }
                 let finished = measured
                 let totals = await Task.detached {
                     finished.reduce(into: [StorageCategory: Int64]()) { result, tree in
@@ -156,6 +201,39 @@ final class AppModel {
 
     func cancel() { control?.cancel() }
 
+    // MARK: - Applications
+
+    /// Apps are readable without any permission; removing them is not.
+    func loadApps() async {
+        guard !isLoadingApps else { return }
+        isLoadingApps = true
+        defer { isLoadingApps = false }
+        var folders = appFolders
+        if access.includesHome { folders.append(PathTools.realHome + "/Applications") }
+        do { apps = try await AppCatalog.scan(folders: folders) } catch is CancellationError {} catch { show(error: error) }
+    }
+
+    func data(of app: InstalledApp) async -> [AppDataItem] {
+        do { return try await AppDataFinder(policy: policy).data(of: app) } catch is CancellationError {} catch { show(error: error) }
+        return []
+    }
+
+    func findLeftovers() async {
+        guard !isFindingLeftovers, access.includesHome else { return }
+        isFindingLeftovers = true
+        defer { isFindingLeftovers = false }
+        do {
+            var known = try await AppCatalog.identifiers(folders: appFolders + ["/System/Applications", PathTools.realHome + "/Applications"])
+            // Helpers and command line tools count as installed too, unless their program is gone.
+            known.formUnion(BackgroundItems.find(in: backgroundFolders).filter { !$0.programIsMissing }.map(\.label))
+            known.formUnion(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier))
+            known.formUnion(settings.excludedApps)
+            leftovers = try await AppDataFinder(policy: policy).leftovers(installed: known) { id in
+                NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) != nil
+            }
+        } catch is CancellationError {} catch { show(error: error) }
+    }
+
     // MARK: - Cleanup
 
     func review(_ items: [CleanupItem]) {
@@ -177,6 +255,8 @@ final class AppModel {
         if !dryRun, !report.moved.isEmpty {
             let moved = Set(report.moved.map(\.originalPath))
             findings.removeAll { moved.contains($0.path) }
+            apps?.removeAll { moved.contains($0.path) }
+            leftovers?.removeAll { $0.items.contains { moved.contains($0.path) } }
             duplicates = duplicates?.filter { group in !group.files.contains { moved.contains($0.path) } }
             do {
                 try await history.add(HistoryEntry(report: report, keepPaths: !settings.privateMode))
@@ -192,6 +272,8 @@ final class AppModel {
             try await CleanupEngine(policy: policy, runningApplications: RunningApplications()).restore(record)
             try await history.markRestored(record)
             historyEntries = await history.entries()
+            apps = nil
+            leftovers = nil
         } catch { show(error: error) }
     }
 

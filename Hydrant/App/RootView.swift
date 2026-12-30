@@ -3,6 +3,7 @@ import SwiftUI
 
 enum Destination: Hashable {
     case overview, cleanup(CleanupSection), diskMap, largeFiles, duplicates, history
+    case applications, leftovers, backups, cloud, loginItems
 }
 
 struct RootView: View {
@@ -19,12 +20,19 @@ struct RootView: View {
                     Label("AI Models", systemImage: "cpu").tag(Destination.cleanup(.ai))
                     Label("Media", systemImage: "film").tag(Destination.cleanup(.media))
                 }
+                Section("Applications") {
+                    Label("Installed Apps", systemImage: "square.grid.2x2").tag(Destination.applications)
+                    Label("Leftovers", systemImage: "puzzlepiece.extension").tag(Destination.leftovers)
+                }
                 Section("Storage") {
                     Label("Disk Map", systemImage: "square.grid.3x3.square").tag(Destination.diskMap)
                     Label("Large Files", systemImage: "doc.badge.arrow.up").tag(Destination.largeFiles)
                     Label("Duplicates", systemImage: "plus.square.on.square").tag(Destination.duplicates)
+                    Label("Disks and Backups", systemImage: "externaldrive").tag(Destination.backups)
+                    Label("Cloud", systemImage: "icloud").tag(Destination.cloud)
                 }
                 Section("Activity") {
+                    Label("Login Items", systemImage: "power").tag(Destination.loginItems)
                     Label("History", systemImage: "clock.arrow.circlepath").tag(Destination.history)
                 }
             }
@@ -50,6 +58,11 @@ struct RootView: View {
         case .largeFiles: LargeFilesView()
         case .duplicates: DuplicatesView()
         case .history: HistoryView()
+        case .applications: ApplicationsView()
+        case .leftovers: LeftoversView()
+        case .backups: DisksView()
+        case .cloud: CloudView()
+        case .loginItems: LoginItemsView()
         }
     }
 }

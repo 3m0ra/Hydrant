@@ -28,7 +28,10 @@ ids = set(re.findall(r'\.init\("(\w+)", \.', catalog)) | {b + "Cache" for b in r
 ids |= set(re.findall(r'\("(\w+)", "[^",]+"\)', catalog.split("for (id, folder) in")[1]))
 policy = (core / "SafetyEngine/SafetyPolicy.swift").read_text()
 cases = re.findall(r"\w+", " ".join(re.findall(r"^    case (.+)$", policy.split("enum SafetyDenial")[1].split("}")[0], re.M)))
-needed = {f"rule.{i}.{f}" for i in ids for f in ("title", "reason", "consequence")} | {f"denial.{c}" for c in cases}
+ids |= set(re.findall(r'\.init\(id: "(\w+)"', (core / "StorageAnalyzer/ProjectArtifacts.swift").read_text()))
+kinds = re.findall(r"\w+", re.search(r"enum Kind: String.*?case ([^\n]+)", (core / "Applications/BundleID.swift").read_text(), re.S)[1])
+needed = {f"rule.{i}.{f}" for i in ids for f in ("title", "reason", "consequence")} | {f"appData.{k}.consequence" for k in kinds} | \
+    {"reason.appData"} | {f"{f}.{k}" for f in ("reason", "consequence") for k in ("manual", "application")} | {f"denial.{c}" for c in cases}
 
 missing = []
 for table, keys in (("Localizable", used), ("Rules", needed)):

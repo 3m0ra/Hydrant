@@ -15,13 +15,7 @@ struct CleanupView: View {
             if !model.hasScanned || model.scan.isRunning {
                 NeedsScanView(symbol: section.symbol)
             } else if !model.access.includesHome {
-                ContentUnavailableView {
-                    Label("Home folder needed", systemImage: "folder.badge.questionmark")
-                } description: {
-                    Text("Cleanup suggestions need access to your home folder.")
-                } actions: {
-                    Button("Add Folder…") { model.access.requestFolder() }
-                }
+                NeedsHomeView(explanation: "Cleanup suggestions need access to your home folder.")
             } else if findings.isEmpty {
                 ContentUnavailableView("Nothing to clean here", systemImage: "checkmark.circle",
                                        description: Text("Hydrant found no items it knows in this section."))
@@ -84,7 +78,7 @@ struct CleanupView: View {
             }
             Text("rule.\(finding.ruleID).reason".localizedKey)
             Text("rule.\(finding.ruleID).consequence".localizedKey).foregroundStyle(.secondary)
-            Text("Logical size \(finding.logicalBytes.formatted(.byteCount(style: .file))), on disk \(finding.allocatedBytes.formatted(.byteCount(style: .file)))")
+            Text("Logical size \(finding.logicalBytes.sizeText), on disk \(finding.allocatedBytes.sizeText)")
                 .font(.caption).foregroundStyle(.secondary)
         }
         .padding(Spacing.medium)
@@ -99,7 +93,7 @@ struct CleanupView: View {
             }
             Button("Deselect All") { checked = [] }.disabled(chosen.isEmpty)
             Spacer()
-            Text("Selected: \(chosen.reduce(Int64(0)) { $0 + $1.allocatedBytes }.formatted(.byteCount(style: .file)))")
+            Text("Selected: \(chosen.reduce(Int64(0)) { $0 + $1.allocatedBytes }.sizeText)")
                 .foregroundStyle(.secondary).monospacedDigit()
             Button("Review…") { model.review(chosen.compactMap(\.cleanupItem)) }
                 .buttonStyle(.borderedProminent)
