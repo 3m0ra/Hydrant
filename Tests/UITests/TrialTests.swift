@@ -32,7 +32,7 @@ import XCTest
     }
 
     private func grantHome() {
-        app.buttons["Add Folder…"].firstMatch.click()
+        app.buttons["Choose Folders"].firstMatch.click()
         let allow = app.buttons["Allow"].firstMatch
         expect(allow, "folder panel")
         app.typeKey("g", modifierFlags: [.command, .shift])
@@ -40,21 +40,22 @@ import XCTest
         app.typeText(home + "\r")
         sleep(2)
         allow.click()
-        expect(app.staticTexts["~"].firstMatch, "granted folder")
+        expect(app.buttons["Scan"].firstMatch, "granted folder")
     }
 
     private func analyze() {
-        app.buttons["Analyze My Mac"].firstMatch.click()
-        expect(app.staticTexts["Removable, low risk"].firstMatch, "results of the analysis")
+        app.buttons["Scan"].firstMatch.click()
+        expect(app.buttons["Review Results"].firstMatch, "results of the scan")
     }
 
     private func cleanUpAndPutBack() throws {
         let installer = home + "/Downloads/Installer.dmg"
         XCTAssertTrue(exists(installer))
-        open("System")
+        open("Cleanup")
+        app.radioButtons["System"].firstMatch.click()
         app.checkBoxes["Select Installer.dmg"].firstMatch.click()
-        app.buttons["Review…"].firstMatch.click()
-        app.buttons["Simulate"].firstMatch.click()
+        app.buttons["Review Selection…"].firstMatch.click()
+        app.sheets.buttons["Simulate"].firstMatch.click()
         expect(app.staticTexts["Simulation: 1 items would move, 0 would be refused."].firstMatch, "simulation")
         XCTAssertTrue(exists(installer), "a simulation must not move anything")
         confirmMove()
@@ -66,7 +67,7 @@ import XCTest
     private func uninstallAndPutBack() throws {
         let player = home + "/Applications/Trial Player.app"
         XCTAssertTrue(exists(player))
-        open("Installed Apps")
+        open("Applications")
         let search = app.searchFields.firstMatch
         expect(search, "search field")
         search.click()
@@ -75,7 +76,7 @@ import XCTest
         expect(row, "app in the list")
         row.click()
         expect(app.staticTexts["Settings"].firstMatch, "files of the app")
-        app.buttons["Review…"].firstMatch.click()
+        app.buttons["Review Selection…"].firstMatch.click()
         confirmMove()
         XCTAssertFalse(exists(player), "the app should be in the Trash")
         XCTAssertTrue(exists(home + "/Library/Preferences/org.trial.player.plist"), "settings stay unless chosen")
@@ -101,8 +102,8 @@ import XCTest
         let entry = app.disclosureTriangles.element(boundBy: 0)
         expect(entry, "history entry")
         entry.click()
-        let button = app.buttons["Put Back"].firstMatch
-        expect(button, "put back button")
+        let button = app.buttons["Restore"].firstMatch
+        expect(button, "restore button")
         for _ in 0..<10 where button.exists {
             button.click()
             sleep(1)
@@ -111,8 +112,7 @@ import XCTest
     }
 
     private func visitEverySection() {
-        for name in ["Overview", "System", "Developer", "AI Models", "Media", "Installed Apps", "Leftovers", "Disk Map", "Large Files",
-                     "Duplicates", "Disks and Backups", "Cloud", "Login Items", "History"] {
+        for name in ["Overview", "Cleanup", "Applications", "Leftovers", "Disk Map", "Large Files", "Duplicates", "Disks and Backups", "Cloud", "Login Items", "History"] {
             open(name)
             sleep(1)
             XCTAssertEqual(app.state, .runningForeground, name)

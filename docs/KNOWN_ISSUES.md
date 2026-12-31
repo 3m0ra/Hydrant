@@ -1,5 +1,8 @@
 # Problemi noti
 
+## CPU al 100% nella 0.9.0
+Con la voce nella barra dei menu spenta, che è l'impostazione iniziale, la 0.9.0 può occupare un core intero anche da ferma. Corretto dopo la 0.9.0: macOS ripete il valore di `isInserted` e riscriverlo ridisegnava la scena senza fine.
+
 ## App non notarizzata
 La firma è locale. Su altri Mac Gatekeeper chiederà una conferma. La notarizzazione richiede l'Apple Developer Program, a pagamento.
 

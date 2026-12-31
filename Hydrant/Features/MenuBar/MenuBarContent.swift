@@ -18,10 +18,10 @@ struct MenuBarContent: View {
     var body: some View {
         if let volume = model.volume {
             Text("\(volume.available.sizeText) free of \(volume.total.sizeText)")
-            Text("\(volume.used.sizeText) used (\(volume.usedFraction.formatted(.percent.precision(.fractionLength(0)))))")
+            Text("\(volume.used.sizeText) used (\(WaterLevel.percentage(volume.usedFraction).percentText))")
             Divider()
         }
-        Button("Analyze My Mac") { open(.overview); model.analyze() }.disabled(model.isBusy)
+        Button("Scan") { open(.overview); model.analyze() }.disabled(model.isBusy)
         Button("Disk Map") { open(.diskMap) }
         Button("Open Hydrant") { open(model.destination ?? .overview) }
         Divider()

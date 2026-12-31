@@ -28,7 +28,7 @@ struct ApplicationsView: View {
                 ProgressView("Reading installed apps").task { await model.loadApps() }
             }
         }
-        .navigationTitle("Installed Apps")
+        .navigationTitle("Applications")
         .toolbar {
             Picker("Show", selection: $filter) {
                 Text("All apps").tag(Filter.all)
@@ -48,11 +48,11 @@ struct ApplicationsView: View {
                         Image(nsImage: NSWorkspace.shared.icon(forFile: app.path)).resizable().frame(width: 20, height: 20)
                             .accessibilityHidden(true)
                         Text(app.name).lineLimit(1)
-                        if app.isSystem { Image(systemName: "lock.fill").foregroundStyle(.secondary).help("Part of macOS.") }
+                        if app.isSystem { Image(systemName: "lock.fill").foregroundStyle(Color.hydrantTextSecondary).help("Part of macOS.") }
                     }
                 }
-                TableColumn("Version") { Text($0.version ?? "–").foregroundStyle(.secondary).lineLimit(1) }.width(min: 70, ideal: 90, max: 140)
-                TableColumn("Processor") { Text($0.processorTitle).foregroundStyle(.secondary) }.width(min: 90, ideal: 120, max: 160)
+                TableColumn("Version") { Text($0.version ?? "–").foregroundStyle(Color.hydrantTextSecondary).lineLimit(1) }.width(min: 70, ideal: 90, max: 140)
+                TableColumn("Processor") { Text($0.processorTitle).foregroundStyle(Color.hydrantTextSecondary) }.width(min: 90, ideal: 120, max: 160)
                 TableColumn("On disk", value: \.bytes) { ByteText($0.bytes) }.width(min: 80, ideal: 90, max: 120)
             }
             .contextMenu(forSelectionType: InstalledApp.ID.self) { ids in
@@ -61,13 +61,13 @@ struct ApplicationsView: View {
                     Button("Never Suggest Files of This App") { model.settings.excludedApps.append(id) }
                 }
             }
+            .scrollContentBackground(.hidden).alternatingRowBackgrounds(.disabled)
             .frame(maxWidth: .infinity, minHeight: 180)
             Group {
                 if let app = apps.first(where: { $0.id == selection }) {
                     AppDetailView(app: app).id(app.id)
                 } else {
-                    ContentUnavailableView("No app selected", systemImage: "square.grid.2x2",
-                                           description: Text("Select an app to see its files and remove it."))
+                    EmptyState(title: "No app selected", symbol: "square.grid.2x2", message: "Select an app to see its files and remove it.")
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 220, idealHeight: 280, maxHeight: .infinity)
@@ -104,17 +104,25 @@ struct AppDetailView: View {
                         ProgressView().controlSize(.small)
                     }
                     if !model.access.includesHome {
-                        Text("Allow access to your home folder to see settings and data of this app.").foregroundStyle(.secondary)
+                        Text("Allow access to your home folder to see settings and data of this app.").foregroundStyle(Color.hydrantTextSecondary)
                     }
                 } header: {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(app.name).font(.headline).foregroundStyle(.primary)
-                        Text(app.bundleID ?? String(localized: "No identifier")).font(.caption).textSelection(.enabled)
+                    HStack(spacing: Spacing.compact) {
+                        Image(nsImage: NSWorkspace.shared.icon(forFile: app.path)).resizable().frame(width: 40, height: 40).accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(app.name).font(.headline).foregroundStyle(Color.hydrantText)
+                            Text(app.bundleID ?? String(localized: "No identifier")).font(.caption).textSelection(.enabled)
+                        }
+                        Spacer()
+                        if let data {
+                            Text("With its files: \((app.bytes + data.reduce(Int64(0)) { $0 + $1.bytes }).sizeText)").font(.callout).monospacedDigit()
+                        }
                     }
+                    .padding(.vertical, Spacing.tiny)
                 }
                 notes
             }
-            Divider()
+            .scrollContentBackground(.hidden)
             footer
         }
         .task(id: Query(grants: model.access.paths, history: model.historyEntries.count)) {
@@ -140,7 +148,7 @@ struct AppDetailView: View {
         HStack {
             VStack(alignment: .leading, spacing: 1) { Text(title); PathText(path) }
             Spacer()
-            ByteText(bytes).foregroundStyle(.secondary)
+            ByteText(bytes).foregroundStyle(Color.hydrantTextSecondary)
         }
     }
 
@@ -164,18 +172,14 @@ struct AppDetailView: View {
     }
 
     private var footer: some View {
-        HStack {
+        SelectionBar(count: items.count, bytes: items.reduce(0) { $0 + $1.estimatedBytes }) {
             if needsAccess, app.cleanupItem != nil {
-                Text("Removing apps needs access to their folder.").foregroundStyle(.secondary)
+                Text("Removing apps needs access to their folder.")
                 Button("Allow…") { model.access.requestFolder((app.path as NSString).deletingLastPathComponent) }
             }
-            Spacer()
-            Text("Selected: \(items.reduce(Int64(0)) { $0 + $1.estimatedBytes }.sizeText)").foregroundStyle(.secondary).monospacedDigit()
-            Button("Review…") { model.review(items) }
-                .buttonStyle(.borderedProminent)
-                .disabled(items.isEmpty || (needsAccess && removesApp) || app.hasSystemExtension || !app.belongsToUser)
+        } actions: {
+            ReviewButtons(items: items, isBlocked: (needsAccess && removesApp) || app.hasSystemExtension || !app.belongsToUser)
         }
-        .padding(Spacing.medium)
     }
 }
 
@@ -190,7 +194,7 @@ struct AppDataLabel: View {
                 if let denial = item.denial { Label(denial.message, systemImage: "hand.raised").font(.caption) }
             }
             Spacer()
-            ByteText(item.bytes).foregroundStyle(.secondary)
+            ByteText(item.bytes).foregroundStyle(Color.hydrantTextSecondary)
             if item.cleanupItem == nil {
                 Button("Show in Finder", systemImage: "magnifyingglass.circle") { Finder.reveal(item.path) }
                     .labelStyle(.iconOnly).buttonStyle(.borderless).help("Show in Finder")

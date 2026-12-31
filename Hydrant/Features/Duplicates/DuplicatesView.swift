@@ -8,16 +8,12 @@ struct DuplicatesView: View {
     var body: some View {
         Group {
             if !model.hasScanned || model.scan.isRunning {
-                NeedsScanView(symbol: "plus.square.on.square")
+                NeedsScanView(symbol: "doc.on.doc")
             } else if let progress = model.duplicateProgress {
                 running(progress)
             } else if let groups = model.duplicates {
                 if groups.isEmpty {
-                    ContentUnavailableView {
-                        Label("No duplicates", systemImage: "checkmark.circle")
-                    } description: {
-                        Text("No two files have exactly the same content.")
-                    } actions: {
+                    EmptyState(title: "No duplicates", symbol: "checkmark.circle", message: "No two files have exactly the same content.") {
                         Button("Search Again") { model.findDuplicates() }
                     }
                 } else { results(groups) }
@@ -27,12 +23,8 @@ struct DuplicatesView: View {
     }
 
     private var intro: some View {
-        ContentUnavailableView {
-            Label("Find identical files", systemImage: "plus.square.on.square")
-        } description: {
-            Text("Unlike the analysis, this reads the content of files that have the same size. Everything stays on this Mac and nothing is recorded.")
-        } actions: {
-            Button("Search for Duplicates") { model.findDuplicates() }.buttonStyle(.borderedProminent)
+        EmptyState(title: "Find identical files", symbol: "doc.on.doc", message: "Unlike the scan, this reads the content of files that have the same size. Everything stays on this Mac and nothing is recorded.") {
+            Button("Search for Duplicates") { model.findDuplicates() }.buttonStyle(.hydrantPrimaryLarge)
         }
     }
 
@@ -51,6 +43,8 @@ struct DuplicatesView: View {
                 Button("Cancel") { model.cancel() }.keyboardShortcut(.cancelAction)
             }
         }
+        .tint(.hydrantAccent)
+        .foregroundStyle(Color.hydrantTextSecondary)
         .frame(maxWidth: 420)
     }
 
@@ -61,10 +55,14 @@ struct DuplicatesView: View {
                 Section {
                     ForEach(group.files) { file in
                         Toggle(isOn: binding(file, in: group)) {
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text((file.path as NSString).lastPathComponent)
-                                Text(file.path.abbreviatedPath).font(.caption).foregroundStyle(.secondary)
-                                    .lineLimit(1).truncationMode(.middle)
+                            HStack {
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text((file.path as NSString).lastPathComponent)
+                                    PathText(file.path)
+                                }
+                                Spacer()
+                                ByteText(file.snapshot.allocatedSize).foregroundStyle(Color.hydrantTextSecondary)
+                                fate(of: file)
                             }
                         }
                         // The last copy left cannot be ticked.
@@ -73,6 +71,8 @@ struct DuplicatesView: View {
                     }
                 } header: {
                     HStack {
+                        Image(systemName: "doc.on.doc").accessibilityHidden(true)
+                        Text((group.files[0].path as NSString).lastPathComponent).font(.headline).foregroundStyle(Color.hydrantText).lineLimit(1)
                         Text("\(group.files.count) copies of \(group.fileSize.sizeText)")
                         Spacer()
                         if group.sharesStorage {
@@ -82,14 +82,21 @@ struct DuplicatesView: View {
                     }
                 }
             }
-            Divider()
-            HStack {
-                Text("Tick the copies to remove. One always stays.").foregroundStyle(.secondary)
-                Spacer()
-                Button("Review…") { model.review(items) }.buttonStyle(.borderedProminent).disabled(items.isEmpty)
+            .scrollContentBackground(.hidden)
+            SelectionBar(count: items.count, bytes: items.reduce(0) { $0 + $1.estimatedBytes }) {
+                Text("Tick the copies to remove. One always stays.")
+            } actions: {
+                ReviewButtons(items: items)
             }
-            .padding(Spacing.medium)
         }
+    }
+
+    private func fate(of file: DuplicateFile) -> some View {
+        let goes = checked.contains(file.path)
+        return Label(goes ? "To the Trash" : "Stays", systemImage: goes ? "trash" : "checkmark.shield")
+            .font(.callout.weight(goes ? .medium : .regular))
+            .foregroundStyle(goes ? Color.hydrantCaution : .hydrantTextSecondary)
+            .frame(width: 110, alignment: .leading)
     }
 
     private func remaining(_ group: DuplicateGroup) -> Int { group.files.count { !checked.contains($0.path) } }

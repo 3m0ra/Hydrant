@@ -38,3 +38,12 @@ Le API pubbliche non bastano per intervenire dalla sandbox con garanzie. L'app s
 
 ## 13. Prima release 0.9.0
 La 1.0 aspetta l'uso su Mac reali, che i dati sintetici non sostituiscono.
+
+## 14. Interfaccia Waterline
+Specifica dell'utente del 30 dicembre 2026. L'acqua disegnata con `Canvas`, senza dipendenze né shader. Il motore non cambia: la Panoramica legge soltanto.
+
+## 15. Formula della limpidezza
+(elementi a basso rischio + residui di app a basso rischio + copie in più dei duplicati indipendenti) ÷ byte analizzati, per contenitore APFS. Gli elementi da valutare, i file grandi e quelli protetti non contano: non sono sporco. Percorsi annidati contati una volta; se due voci coincidono vale la più prudente. Non misura salute, sicurezza o velocità del Mac.
+
+## 16. Simulazioni solo in memoria
+Non hanno spostato nulla: la Cronologia le mostra a parte e si perdono alla chiusura.

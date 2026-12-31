@@ -25,7 +25,7 @@ struct LargeFilesView: View {
 
     var body: some View {
         Group {
-            if model.hasScanned, !model.scan.isRunning { content } else { NeedsScanView(symbol: "doc.badge.arrow.up") }
+            if model.hasScanned, !model.scan.isRunning { content } else { NeedsScanView(symbol: "doc") }
         }
         .navigationTitle("Large Files")
     }
@@ -52,12 +52,10 @@ struct LargeFilesView: View {
             .padding(Spacing.medium)
             Divider()
             if rows.isEmpty {
-                ContentUnavailableView("No files match", systemImage: "doc", description: Text("Try a smaller size or another type."))
-                    .frame(maxHeight: .infinity)
+                EmptyState(title: "No files match", symbol: "doc", message: "Try a smaller size or another type.")
             } else {
                 table
             }
-            Divider()
             footer
         }
         .task(id: Query(scan: model.lastScan, megabytes: settings.largeFileMB, kind: kind, months: months)) { await reload() }
@@ -67,19 +65,21 @@ struct LargeFilesView: View {
     private var table: some View {
         Table(rows, selection: $selection, sortOrder: $order) {
             TableColumn("Name", value: \.name) { row in
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(row.name).lineLimit(1)
-                    Text((row.id as NSString).deletingLastPathComponent.abbreviatedPath)
-                        .font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
-                }
+                Label {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(row.name).lineLimit(1)
+                        PathText((row.id as NSString).deletingLastPathComponent)
+                    }
+                } icon: { Image(systemName: row.kind.symbol).foregroundStyle(Color.hydrantAccent) }
             }
-            TableColumn("Type") { Text($0.kind.title).foregroundStyle(.secondary) }.width(min: 90, ideal: 110, max: 150)
+            TableColumn("Type") { Text($0.kind.title).foregroundStyle(Color.hydrantTextSecondary) }.width(min: 90, ideal: 110, max: 150)
             TableColumn("Modified", value: \.modified) {
-                Text($0.modified, format: .dateTime.day().month().year()).foregroundStyle(.secondary)
+                Text($0.modified, format: .dateTime.day().month().year()).foregroundStyle(Color.hydrantTextSecondary)
             }
             .width(min: 90, ideal: 110, max: 140)
             TableColumn("On disk", value: \.bytes) { ByteText($0.bytes) }.width(min: 80, ideal: 100, max: 130)
         }
+        .scrollContentBackground(.hidden).alternatingRowBackgrounds(.disabled)
         .contextMenu(forSelectionType: Row.ID.self) { ids in
             Button("Quick Look") { look(ids) }.disabled(ids.count != 1)
             Button("Show in Finder") { ids.forEach(Finder.reveal) }
@@ -93,15 +93,15 @@ struct LargeFilesView: View {
         let items = chosen.compactMap { row in
             model.trees.indices.contains(row.tree) ? model.manualItem(tree: model.trees[row.tree], index: row.index) : nil
         }
-        return HStack {
-            Text("\(rows.count) files").foregroundStyle(.secondary)
-            Spacer()
+        return SelectionBar(count: items.count, bytes: items.reduce(0) { $0 + $1.estimatedBytes }) {
             if items.count < chosen.count {
-                Text("\(chosen.count - items.count) selected items are protected").foregroundStyle(.secondary)
+                Text("\(chosen.count - items.count) selected items are protected")
+            } else if chosen.isEmpty {
+                Text("\(rows.count) files. A large file is not a useless file.")
             }
-            Button("Review…") { model.review(items) }.disabled(items.isEmpty)
+        } actions: {
+            ReviewButtons(items: items)
         }
-        .padding(Spacing.medium)
     }
 
     /// Cloud-only files are skipped: a preview would download them.
@@ -158,6 +158,21 @@ struct SizeThresholdPicker: View {
 }
 
 extension FileKind {
+    var symbol: String {
+        switch self {
+        case .video: "film"
+        case .audio: "waveform"
+        case .image: "photo"
+        case .document: "doc.text"
+        case .archive: "doc.zipper"
+        case .installer: "shippingbox"
+        case .virtualMachine: "macwindow"
+        case .database: "cylinder.split.1x2"
+        case .aiModel: "cpu"
+        case .project: "folder.badge.gearshape"
+        case .other: "doc"
+        }
+    }
     var title: LocalizedStringKey {
         switch self {
         case .video: "Video"

@@ -8,25 +8,23 @@ struct DisksView: View {
     @State private var backups: StorageLocations.Backups?
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.medium) {
-                ForEach(volumes) { DiskCard(volume: $0) }
-                snapshots
-                backupCard
-            }
-            .padding(Spacing.large)
-            .frame(maxWidth: 900)
-            .frame(maxWidth: .infinity)
+        PanelPage {
+            SectionHeader(title: "Disks", note: "Volumes that share the same space appear once.", symbol: "externaldrive")
+            ForEach(volumes) { CapacityPanel(volume: $0) }
+            SectionHeader(title: "Backups and snapshots", note: "For information only. Hydrant does not change them.", symbol: "clock.arrow.circlepath")
+                .padding(.top, Spacing.small)
+            snapshots
+            backupCard
         }
         .navigationTitle("Disks and Backups")
-        .task(id: model.access.paths) {
+        .task(id: model.volume) {
             volumes = await Task.detached { VolumeInfo.mounted() }.value
             do { backups = try await StorageLocations.backups(policy: model.policy) } catch is CancellationError {} catch { model.show(error: error) }
         }
     }
 
     private var snapshots: some View {
-        Card {
+        Panel {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Local snapshots").font(.headline)
@@ -34,7 +32,7 @@ struct DisksView: View {
                     if let purgeable = model.volume?.purgeable, purgeable > 0 {
                         Text("Snapshots and other purgeable files: about \(purgeable.sizeText), as estimated by macOS.")
                     }
-                    Text("Disk Utility lists them with View › Show APFS Snapshots.").foregroundStyle(.secondary)
+                    Text("Disk Utility lists them with View › Show APFS Snapshots.").foregroundStyle(Color.hydrantTextSecondary)
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 Spacer()
@@ -44,15 +42,15 @@ struct DisksView: View {
     }
 
     private var backupCard: some View {
-        Card {
+        Panel {
             VStack(alignment: .leading, spacing: Spacing.small) {
                 Text("iPhone and iPad backups").font(.headline)
                 switch backups {
                 case nil: ProgressView().controlSize(.small)
-                case .some(.none): Text("There are no device backups on this Mac.").foregroundStyle(.secondary)
+                case .some(.none): Text("There are no device backups on this Mac.").foregroundStyle(Color.hydrantTextSecondary)
                 case .unreadable:
                     Text(model.access.includesHome ? "macOS protects this folder, so its size is unknown. This is normal."
-                         : "Allow access to your home folder to see their size.").foregroundStyle(.secondary)
+                         : "Allow access to your home folder to see their size.").foregroundStyle(Color.hydrantTextSecondary)
                 case .found(let list):
                     ForEach(list) { backup in
                         HStack {
@@ -64,7 +62,7 @@ struct DisksView: View {
                     }
                 }
                 Text("To delete a backup, connect the device or open Finder › device › Manage Backups. Hydrant never touches them.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(Color.hydrantTextSecondary)
             }
         }
     }

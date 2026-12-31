@@ -25,6 +25,8 @@ import SwiftUI
 
 @MainActor func run() {
     NSApplication.shared.setActivationPolicy(.accessory)
+    // Folders granted by an earlier run belong to other files. The preferences are those of this tool only.
+    UserDefaults.standard.removeObject(forKey: "grantedFolders")
     let model = AppModel()
     model.settings.largeFileMB = 1
     let base = URL(fileURLWithPath: CommandLine.arguments[1])
@@ -47,6 +49,8 @@ import SwiftUI
     while model.duplicateProgress != nil { pump(0.05) }
     shot(.overview, "1-overview")
     shot(.overview, "1-overview-dark", dark: true)
+    shot(.cleanup(nil), "1-cleanup")
+    shot(.cleanup(nil), "1-cleanup-dark", dark: true)
     shot(.diskMap, "2-map")
     shot(.largeFiles, "3-large")
     shot(.duplicates, "4-duplicates")
@@ -66,13 +70,13 @@ import SwiftUI
     }
     UserDefaults.standard.set("map", forKey: "diskChart")
     if let player = model.apps?.first(where: { $0.name == "Player" }) {
-        capture(AppDetailView(app: player).environment(model), "15-app-detail", dark: false, size: CGSize(width: 760, height: 420))
+        capture(AppDetailView(app: player).background(Color.hydrantBackground).environment(model), "15-app-detail", dark: false, size: CGSize(width: 760, height: 420))
     }
     for tab in SettingsView.Tab.allCases {
         capture(SettingsView(tab: tab).environment(model), "16-settings-\(tab.rawValue)", dark: false, size: CGSize(width: 540, height: 460))
     }
     let tree = model.trees[0]
     let items = tree.largeFiles(.init(minimumBytes: 1_000_000)).compactMap { model.manualItem(tree: tree, index: $0) }
-    capture(CleanupReviewSheet(plan: CleanupPlan(items: items)).environment(model), "6-review", dark: false, size: CGSize(width: 640, height: 520))
+    capture(CleanupReviewSheet(plan: CleanupPlan(items: items)).environment(model), "6-review", dark: false, size: CGSize(width: 820, height: 560))
 }
 run()

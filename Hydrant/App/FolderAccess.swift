@@ -13,6 +13,8 @@ final class FolderAccess {
     }
 
     private(set) var grants: [Grant] = []
+    /// Remembered folders that macOS could not find again at launch.
+    private(set) var unresolved = 0
     private var isPrivate: Bool
     private static let key = "grantedFolders"
 
@@ -22,7 +24,7 @@ final class FolderAccess {
         for data in UserDefaults.standard.array(forKey: Self.key) as? [Data] ?? [] {
             var isStale = false
             guard let url = try? URL(resolvingBookmarkData: data, options: .withSecurityScope, bookmarkDataIsStale: &isStale)
-            else { continue }
+            else { unresolved += 1; continue }
             add(url, bookmark: isStale ? nil : data)
         }
     }
@@ -50,13 +52,14 @@ final class FolderAccess {
         panel.directoryURL = folder.map { URL(fileURLWithPath: $0) } ?? URL(fileURLWithPath: PathTools.realHome).deletingLastPathComponent()
         panel.prompt = String(localized: "Allow")
         panel.message = folder != nil ? String(localized: "Allow access to the Applications folder, so that Hydrant can move apps to the Trash.")
-            : String(localized: "Choose what Hydrant may analyze. Your home folder gives the most complete result.")
+            : String(localized: "Choose what Hydrant may scan. Your home folder gives the most complete result.")
         guard panel.runModal() == .OK else { return }
         grant(panel.urls)
     }
 
     func grant(_ urls: [URL]) {
         for url in urls { add(url, bookmark: nil) }
+        unresolved = 0
         save()
     }
 

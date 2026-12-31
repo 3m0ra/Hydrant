@@ -7,9 +7,10 @@ struct RingsView: View {
     let tree: ScanTree
     let folder: ScanTree.Index
     @Binding var selection: Set<ScanTree.Index>
+    @Binding var hovered: ScanTree.Index?
     let open: (ScanTree.Index) -> Void
     @State private var arcs: [Sunburst.Arc] = []
-    @State private var hovered: ScanTree.Index?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let rings = 4
     /// The empty centre is this many rings wide, to leave room for the name.
     private static let hole = 2
@@ -21,13 +22,18 @@ struct RingsView: View {
             let unit = min(proxy.size.width, proxy.size.height) / 2 / Double(rings + Self.hole)
             let center = CGPoint(x: proxy.size.width / 2, y: proxy.size.height / 2)
             Canvas { context, _ in
-                for arc in arcs { draw(arc, unit: unit, center: center, in: context) }
+                // The path from the centre to what is under the pointer lights up as a whole.
+                let trail = Set((hovered ?? (selection.count == 1 ? selection.first : nil)).map { Int($0) < tree.count ? tree.ancestry($0) : [] } ?? [])
+                for arc in arcs { draw(arc, unit: unit, center: center, isLit: trail.contains(arc.index), in: context) }
             }
+            .id(folder)
+            .transition(.opacity)
+            .animation(reduceMotion ? nil : Motion.panel, value: folder)
             .overlay {
                 let shown = hovered ?? folder
                 VStack(spacing: 1) {
                     Text(tree.name(shown)).font(.caption.weight(.medium)).lineLimit(2).multilineTextAlignment(.center)
-                    ByteText(tree.allocatedSize(shown)).font(.caption).foregroundStyle(.secondary)
+                    ByteText(tree.allocatedSize(shown)).font(.caption).foregroundStyle(Color.hydrantTextSecondary)
                 }
                 .frame(width: unit * 3.2)
             }
@@ -61,17 +67,19 @@ struct RingsView: View {
         return arcs.first { $0.ring == ring && $0.start <= fraction && fraction < $0.end }?.index
     }
 
-    private func draw(_ arc: Sunburst.Arc, unit: Double, center: CGPoint, in context: GraphicsContext) {
+    private func draw(_ arc: Sunburst.Arc, unit: Double, center: CGPoint, isLit: Bool, in context: GraphicsContext) {
         let inner = unit * Double(arc.ring + Self.hole), outer = inner + unit
         let from = Angle(degrees: arc.start * 360 - 90), to = Angle(degrees: arc.end * 360 - 90)
         var shape = Path()
         shape.addArc(center: center, radius: outer, startAngle: from, endAngle: to, clockwise: false)
         shape.addArc(center: center, radius: inner, startAngle: to, endAngle: from, clockwise: true)
         shape.closeSubpath()
-        let base = tree.isDirectory(arc.index) ? 0.42 : 0.2
-        context.fill(shape, with: .color(.primary.opacity(base - Double(arc.ring) * 0.05 + (hovered == arc.index ? 0.15 : 0))))
-        context.stroke(shape, with: .color(Color(nsColor: .windowBackgroundColor)), lineWidth: 1)
-        if selection.contains(arc.index) { context.stroke(shape, with: .color(.accentColor), lineWidth: 2) }
+        // Ripples: each ring is a little lighter than the one inside it.
+        let tone = tree.isDirectory(arc.index) ? Palette.water.color.opacity(0.85 - Double(arc.ring) * 0.17) : Palette.mapFile.color
+        context.fill(shape, with: .color(tone))
+        if isLit { context.fill(shape, with: .color(Color.hydrantAccent.opacity(hovered == arc.index ? 0.45 : 0.25))) }
+        context.stroke(shape, with: .color(.hydrantBackground), lineWidth: 1.5)
+        if selection.contains(arc.index) { context.stroke(shape, with: .color(.hydrantAccent), lineWidth: 2.5) }
     }
 }
 
@@ -97,8 +105,10 @@ struct FolderTreeView: View {
             HStack {
                 Label(tree.name(node.id), systemImage: "folder").lineLimit(1)
                 Spacer()
-                ByteText(tree.allocatedSize(node.id)).foregroundStyle(.secondary)
+                CapacityBar(fraction: Double(tree.allocatedSize(node.id)) / Double(max(1, tree.allocatedSize(ScanTree.root))), height: 4).frame(width: 80)
+                ByteText(tree.allocatedSize(node.id)).foregroundStyle(Color.hydrantTextSecondary).frame(minWidth: 80, alignment: .trailing)
             }
         }
+        .scrollContentBackground(.hidden)
     }
 }

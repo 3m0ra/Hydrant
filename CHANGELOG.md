@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+### Added
+- Overview drawn as water: the level is the used space, the color is the clarity of the scanned folders, floating objects are what was found.
+- Estimated level after emptying the Trash, for the items you select.
+- Simulations of the session in History. A choice of which disk to show.
+
+### Changed
+- New look for every section, in light and dark, with one sidebar entry for all cleanup suggestions.
+- Results show up while the scan is still running. Stopping a scan keeps the earlier results, duplicates included.
+- In confirmations, Return cancels instead of moving items.
+- A disconnected folder no longer stops the scan of the others.
+
+### Fixed
+- The app could use a whole processor core while idle, with the menu bar item off.
+
 ## [0.9.0] - 2026-12-30
 
 ### Added

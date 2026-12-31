@@ -13,6 +13,7 @@ Hydrant (SwiftUI)  →  AppModel  →  HydrantCore
 ```
 
 - `HydrantCore` non conosce l'interfaccia. `SafetyEngine` è interno al modulo: l'app può solo consegnare un `CleanupPlan`.
+- `Waterline/Residue.swift` ricava la limpidezza dai risultati del motore, senza toccare il disco. `Features/Overview/OverviewState.swift` riduce `AppModel` a valori semplici, così gli scenari si provano senza finestre.
 - `ScanTree` usa array piatti, circa 48 byte per elemento più il nome.
 - Il lavoro su disco gira su una coda `utility`, fuori dal main actor.
 - Le regole di `CleanupCatalog` descrivono dove guardare. Se una regola sbaglia, `SafetyPolicy` la blocca comunque; un test verifica che siano coerenti.

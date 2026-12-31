@@ -16,6 +16,7 @@ struct DiskMapView: View {
     @State private var filter = LargeFileFilter(minimumBytes: 0)
     @State private var months = 0
     @State private var preview: URL?
+    @State private var hovered: ScanTree.Index?
 
     /// With a filter on, the table lists matching files at any depth instead of the folder's items.
     private var isFiltering: Bool { filter.kind != nil || filter.minimumBytes > 0 || months > 0 }
@@ -25,7 +26,7 @@ struct DiskMapView: View {
 
     var body: some View {
         Group {
-            if let tree, !model.scan.isRunning { content(tree) } else { NeedsScanView(symbol: "square.grid.3x3.square") }
+            if let tree, !model.scan.isRunning { content(tree) } else { NeedsScanView(symbol: "chart.pie") }
         }
         .navigationTitle("Disk Map")
         .onChange(of: model.lastScan) { treeIndex = 0; open(ScanTree.root) }
@@ -39,44 +40,68 @@ struct DiskMapView: View {
                     Picker("Folder", selection: $treeIndex) {
                         ForEach(model.trees.indices, id: \.self) { Text(model.trees[$0].rootPath.abbreviatedPath).tag($0) }
                     }
-                    .labelsHidden().fixedSize()
+                    .labelsHidden().frame(maxWidth: 220)
                 }
                 breadcrumb(tree)
                 Spacer()
-                ByteText(tree.allocatedSize(current)).foregroundStyle(.secondary)
+                ByteText(tree.allocatedSize(current)).foregroundStyle(Color.hydrantTextSecondary).lineLimit(1).fixedSize()
                 Picker("View", selection: $chart) {
-                    Label("Map", systemImage: "square.grid.3x3.square").tag(Chart.map)
-                    Label("Rings", systemImage: "circle.circle").tag(Chart.rings)
-                    Label("Folders", systemImage: "list.bullet.indent").tag(Chart.folders)
+                    Text("Map").tag(Chart.map)
+                    Text("Rings").tag(Chart.rings)
+                    Text("Folders").tag(Chart.folders)
                 }
-                .pickerStyle(.segmented).labelStyle(.iconOnly).labelsHidden().fixedSize()
+                .pickerStyle(.segmented).labelsHidden().fixedSize()
                 .help("Map, rings or folder tree")
             }
             .padding(.horizontal, Spacing.medium).padding(.vertical, Spacing.small)
             Divider()
             VSplitView {
-                Group {
-                    switch chart {
-                    case .map: TreemapView(tree: tree, folder: current, selection: $selection, open: open)
-                    case .rings: RingsView(tree: tree, folder: current, selection: $selection, open: open)
-                    case .folders: FolderTreeView(tree: tree, current: current, open: open)
+                VStack(spacing: Spacing.small) {
+                    Group {
+                        switch chart {
+                        case .map: TreemapView(tree: tree, folder: current, selection: $selection, hovered: $hovered, open: open)
+                        case .rings: RingsView(tree: tree, folder: current, selection: $selection, hovered: $hovered, open: open)
+                        case .folders: FolderTreeView(tree: tree, current: current, open: open)
+                        }
                     }
+                    .frame(maxHeight: .infinity)
+                    readout(tree)
                 }
-                    .frame(minHeight: 180, idealHeight: 300)
-                    .padding(Spacing.small)
+                .frame(minHeight: 210, idealHeight: 330)
+                .padding(Spacing.compact)
                 VStack(spacing: 0) {
                     filters
                     table(tree)
                 }
                 .frame(minHeight: 200)
             }
-            Divider()
             footer(tree)
         }
         .searchable(text: $search, prompt: "Filter this folder")
         .task(id: Query(tree: ObjectIdentifier(tree), folder: current, filter: filter, months: months)) { await reload(tree) }
         .quickLookPreview($preview)
         .onChange(of: order) { rows.sort(using: order) }
+    }
+
+    /// Name, place, size and share of what is under the pointer, or selected, or open.
+    private func readout(_ tree: ScanTree) -> some View {
+        let known = { (index: ScanTree.Index) in Int(index) < tree.count }
+        let index = [hovered, selection.count == 1 ? selection.first : nil, current].compactMap { $0 }.first(where: known) ?? ScanTree.root
+        let bytes = tree.allocatedSize(index), whole = tree.allocatedSize(known(current) ? current : ScanTree.root)
+        return HStack(spacing: Spacing.small) {
+            Image(systemName: tree.isDirectory(index) ? "folder" : "doc").foregroundStyle(Color.hydrantAccent)
+            Text(tree.name(index)).fontWeight(.medium).lineLimit(1)
+            PathText(tree.path(index))
+            Spacer(minLength: Spacing.small)
+            ByteText(bytes)
+            if index != current, whole > 0 {
+                Text("\((Double(bytes) / Double(whole)).formatted(.percent.precision(.fractionLength(0...1)))) of this folder")
+                    .monospacedDigit().foregroundStyle(Color.hydrantTextSecondary)
+            }
+        }
+        .font(.callout)
+        .frame(height: 18)
+        .accessibilityElement(children: .combine)
     }
 
     private var filters: some View {
@@ -97,7 +122,7 @@ struct DiskMapView: View {
             }
             Spacer()
             if isFiltering {
-                Text(rows.count == 1000 ? "The 1,000 largest matching files" : "\(rows.count) files").foregroundStyle(.secondary)
+                Text(rows.count == 1000 ? "The 1,000 largest matching files" : "\(rows.count) files").foregroundStyle(Color.hydrantTextSecondary)
                 Button("Clear Filters") { filter = LargeFileFilter(minimumBytes: 0); months = 0 }
             }
         }
@@ -128,22 +153,28 @@ struct DiskMapView: View {
                         Text(row.name).lineLimit(1)
                         if isFiltering { PathText((tree.path(row.id) as NSString).deletingLastPathComponent) }
                     }
-                } icon: { Image(systemName: row.isFolder ? "folder" : "doc") }
+                } icon: { Image(systemName: row.isFolder ? "folder" : "doc").foregroundStyle(Color.hydrantAccent) }
                 .help(row.note ?? "")
             }
             TableColumn("Modified", value: \.modified) {
-                Text($0.modified, format: .dateTime.day().month().year()).foregroundStyle(.secondary)
+                Text($0.modified, format: .dateTime.day().month().year()).foregroundStyle(Color.hydrantTextSecondary)
             }
             .width(min: 90, ideal: 110, max: 140)
-            TableColumn("Logical size", value: \.logical) { ByteText($0.logical).foregroundStyle(.secondary) }
+            TableColumn("Share") { row in
+                let whole = max(1, tree.allocatedSize(Int(current) < tree.count ? current : ScanTree.root))
+                CapacityBar(fraction: Double(row.bytes) / Double(whole), height: 4)
+            }
+            .width(min: 50, ideal: 80, max: 140)
+            TableColumn("Logical size", value: \.logical) { SizeCell($0.logical, isQuiet: true) }
                 .width(min: 80, ideal: 100, max: 130)
-            TableColumn("On disk", value: \.bytes) { ByteText($0.bytes) }.width(min: 80, ideal: 100, max: 130)
+            TableColumn("On disk", value: \.bytes) { SizeCell($0.bytes) }.width(min: 80, ideal: 100, max: 130)
         }
+        .scrollContentBackground(.hidden).alternatingRowBackgrounds(.disabled)
         .contextMenu(forSelectionType: ScanTree.Index.self) { ids in
             if let only = ids.first, ids.count == 1, tree.isDirectory(only) { Button("Open") { open(only) } }
             Button("Quick Look") { look(tree, ids) }.disabled(ids.count != 1)
             Button("Show in Finder") { ids.forEach { Finder.reveal(tree.path($0)) } }
-            Button("Leave Out of the Analysis") {
+            Button("Leave Out of the Scan") {
                 model.settings.excludedPaths = Array(Set(model.settings.excludedPaths + ids.map(tree.path))).sorted()
             }
             .disabled(!ids.allSatisfy { $0 != ScanTree.root && tree.isDirectory($0) })
@@ -155,25 +186,23 @@ struct DiskMapView: View {
 
     private func footer(_ tree: ScanTree) -> some View {
         let items = selection.compactMap { model.manualItem(tree: tree, index: $0) }
-        return HStack {
-            if tree.summary.inaccessible > 0 {
+        return SelectionBar(count: items.count, bytes: items.reduce(0) { $0 + $1.estimatedBytes }) {
+            if !selection.isEmpty, items.count < selection.count {
+                Text("\(selection.count - items.count) selected items are protected")
+            } else if tree.summary.inaccessible > 0 {
                 Text("\(tree.summary.inaccessible) items could not be read")
-                    .foregroundStyle(.secondary)
                     .help("macOS did not allow it. They are not included in the sizes.")
             }
-            Spacer()
-            if !selection.isEmpty, items.count < selection.count {
-                Text("\(selection.count - items.count) selected items are protected").foregroundStyle(.secondary)
-            }
-            Button("Review…") { model.review(items) }.disabled(items.isEmpty)
+        } actions: {
+            ReviewButtons(items: items)
         }
-        .padding(Spacing.medium)
     }
 
     private func open(_ index: ScanTree.Index) {
         guard let tree else { return }
         current = index
         selection = []
+        hovered = nil
         search = ""
         if !isFiltering { rows = children(tree) }
     }
@@ -218,7 +247,7 @@ struct DiskRow: Identifiable {
         bytes = tree.allocatedSize(index)
         let flags = tree.flags(index)
         note = if flags.contains(.cloudOnly) { String(localized: "Only in the cloud") }
-        else if flags.contains(.skipped) { String(localized: "Left out of the analysis") }
+        else if flags.contains(.skipped) { String(localized: "Left out of the scan") }
         else if flags.contains(.inaccessible) { String(localized: "Could not be read") }
         else { nil }
     }
@@ -229,14 +258,14 @@ private struct TreemapView: View {
     let tree: ScanTree
     let folder: ScanTree.Index
     @Binding var selection: Set<ScanTree.Index>
+    @Binding var hovered: ScanTree.Index?
     let open: (ScanTree.Index) -> Void
-    @State private var hovered: ScanTree.Index?
     @State private var tiles: [(index: ScanTree.Index, frame: CGRect)] = []
 
     var body: some View {
         GeometryReader { proxy in
             Canvas { context, _ in
-                for tile in tiles { draw(tile.index, tile.frame.insetBy(dx: 1, dy: 1), in: context) }
+                for (rank, tile) in tiles.enumerated() { draw(tile.index, tile.frame.insetBy(dx: 1.5, dy: 1.5), rank: rank, in: context) }
             }
             .contentShape(.rect)
             .onContinuousHover { phase in
@@ -248,12 +277,11 @@ private struct TreemapView: View {
             .simultaneousGesture(SpatialTapGesture().onEnded { event in
                 selection = tile(at: event.location).map { [$0] } ?? []
             })
-            .help(hovered.map { "\(tree.name($0)) · \(tree.allocatedSize($0).sizeText)" } ?? "")
             .onChange(of: proxy.size, initial: true) { layout(proxy.size) }
             .onChange(of: folder) { layout(proxy.size) }
             .onChange(of: ObjectIdentifier(tree)) { layout(proxy.size) }
             .overlay {
-                if tiles.isEmpty { Text("This folder takes up no space.").foregroundStyle(.secondary) }
+                if tiles.isEmpty { Text("This folder takes up no space.").foregroundStyle(Color.hydrantTextSecondary) }
             }
         }
         .accessibilityHidden(true)
@@ -268,18 +296,20 @@ private struct TreemapView: View {
 
     private func tile(at point: CGPoint) -> ScanTree.Index? { tiles.first { $0.frame.contains(point) }?.index }
 
-    private func draw(_ index: ScanTree.Index, _ frame: CGRect, in context: GraphicsContext) {
+    private func draw(_ index: ScanTree.Index, _ frame: CGRect, rank: Int, in context: GraphicsContext) {
         guard frame.width > 0, frame.height > 0 else { return }
         let shape = Path(roundedRect: frame, cornerRadius: min(4, frame.width / 4, frame.height / 4))
-        let opacity = (tree.isDirectory(index) ? 0.28 : 0.14) + (hovered == index ? 0.12 : 0)
-        context.fill(shape, with: .color(.primary.opacity(opacity)))
-        if selection.contains(index) { context.stroke(shape, with: .color(.accentColor), lineWidth: 2) }
+        // Larger folders are deeper water. The size is in the area and in the label, never only in the tone.
+        let tone = tree.isDirectory(index) ? Palette.mapFolder.color.opacity(max(0.55, 1 - Double(rank) * 0.06)) : Palette.mapFile.color
+        context.fill(shape, with: .color(tone))
+        if hovered == index { context.fill(shape, with: .color(Color.hydrantAccent.opacity(0.18))) }
+        if selection.contains(index) { context.stroke(shape, with: .color(.hydrantAccent), lineWidth: 2.5) }
         guard frame.width > 64, frame.height > 42 else { return }
         var clipped = context
         clipped.clip(to: Path(frame.insetBy(dx: 6, dy: 4)))
-        clipped.draw(Text(tree.name(index)).font(.callout.weight(.medium)),
+        clipped.draw(Text(tree.name(index)).font(.callout.weight(.medium)).foregroundStyle(Color.hydrantText),
                      in: CGRect(x: frame.minX + 6, y: frame.minY + 5, width: frame.width - 12, height: 16))
-        clipped.draw(Text(tree.allocatedSize(index).sizeText).font(.caption).foregroundStyle(.secondary),
+        clipped.draw(Text(tree.allocatedSize(index).sizeText).font(.caption).foregroundStyle(Color.hydrantTextOnWater),
                      in: CGRect(x: frame.minX + 6, y: frame.minY + 21, width: frame.width - 12, height: 14))
     }
 }

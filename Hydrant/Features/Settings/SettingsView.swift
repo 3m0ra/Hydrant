@@ -33,10 +33,10 @@ struct SettingsView: View {
                 Text("Decimal, like Finder (1 GB = 1,000 MB)").tag(false)
                 Text("Binary (1 GB = 1,024 MB)").tag(true)
             }
-            Toggle("Always analyze gently, to spare energy", isOn: $settings.alwaysGentle)
+            Toggle("Always scan gently, to spare energy", isOn: $settings.alwaysGentle)
             LabeledContent("Language") {
                 Text("Change it in System Settings › General › Language & Region › Applications.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.hydrantTextSecondary)
             }
             Button("Restore Default Settings") { model.settings.reset() }
         }
@@ -69,7 +69,7 @@ struct SettingsView: View {
 
     private var folders: some View {
         Form {
-            Section("Folders Hydrant may analyze") {
+            Section("Folders Hydrant may scan") {
                 ForEach(model.access.grants) { grant in
                     row(grant.path) { model.access.remove(grant) }
                 }

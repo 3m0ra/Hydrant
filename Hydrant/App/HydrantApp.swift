@@ -6,27 +6,33 @@ struct HydrantApp: App {
     @State private var model = AppModel()
     @NSApplicationDelegateAdaptor private var delegate: AppDelegate
 
+    /// macOS repeats the current value. Storing it again would redraw the scene, which makes macOS repeat it, forever.
+    private var showsMenuBar: Binding<Bool> {
+        Binding(get: { model.settings.showMenuBar }, set: { if $0 != model.settings.showMenuBar { model.settings.showMenuBar = $0 } })
+    }
+
     var body: some Scene {
         Window("Hydrant", id: "main") {
             RootView()
                 .environment(model)
                 .preferredColorScheme(model.settings.theme.colorScheme)
-                .frame(minWidth: 860, minHeight: 560)
+                .tint(.hydrantAccent)
+                .frame(minWidth: Metrics.minimumWindow.width, minHeight: Metrics.minimumWindow.height)
                 // Rebuilds every size when the unit changes.
                 .id(model.settings.binaryUnits)
         }
-        .defaultSize(width: 1080, height: 720)
+        .defaultSize(Metrics.window)
         .commands {
             CommandGroup(after: .newItem) {
-                Button("Analyze My Mac") { model.analyze() }
+                Button(model.hasScanned ? "Scan Again" : "Scan") { model.destination = .overview; model.analyze() }
                     .keyboardShortcut("r")
-                    .disabled(model.scan.isRunning)
-                Button("Add Folder…") { model.access.requestFolder() }
+                    .disabled(model.isBusy)
+                Button("Add Folder…") { model.access.requestFolder(); model.refreshVolume() }
                     .keyboardShortcut("o")
             }
         }
 
-        MenuBarExtra(isInserted: Binding(get: { model.settings.showMenuBar }, set: { model.settings.showMenuBar = $0 })) {
+        MenuBarExtra(isInserted: showsMenuBar) {
             MenuBarContent().environment(model)
         } label: {
             MenuBarLabel().environment(model)

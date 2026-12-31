@@ -1,8 +1,10 @@
+import AppKit
 import HydrantCore
 import SwiftUI
 
 enum Destination: Hashable {
-    case overview, cleanup(CleanupSection), diskMap, largeFiles, duplicates, history
+    /// Without a section, every category together.
+    case overview, cleanup(CleanupSection?), diskMap, largeFiles, duplicates, history
     case applications, leftovers, backups, cloud, loginItems
 }
 
@@ -12,48 +14,30 @@ struct RootView: View {
     var body: some View {
         @Bindable var model = model
         NavigationSplitView {
-            List(selection: $model.destination) {
-                Label("Overview", systemImage: "gauge.with.dots.needle.33percent").tag(Destination.overview)
-                Section("Cleanup") {
-                    Label("System", systemImage: "macwindow").tag(Destination.cleanup(.system))
-                    Label("Developer", systemImage: "hammer").tag(Destination.cleanup(.developer))
-                    Label("AI Models", systemImage: "cpu").tag(Destination.cleanup(.ai))
-                    Label("Media", systemImage: "film").tag(Destination.cleanup(.media))
-                }
-                Section("Applications") {
-                    Label("Installed Apps", systemImage: "square.grid.2x2").tag(Destination.applications)
-                    Label("Leftovers", systemImage: "puzzlepiece.extension").tag(Destination.leftovers)
-                }
-                Section("Storage") {
-                    Label("Disk Map", systemImage: "square.grid.3x3.square").tag(Destination.diskMap)
-                    Label("Large Files", systemImage: "doc.badge.arrow.up").tag(Destination.largeFiles)
-                    Label("Duplicates", systemImage: "plus.square.on.square").tag(Destination.duplicates)
-                    Label("Disks and Backups", systemImage: "externaldrive").tag(Destination.backups)
-                    Label("Cloud", systemImage: "icloud").tag(Destination.cloud)
-                }
-                Section("Activity") {
-                    Label("Login Items", systemImage: "power").tag(Destination.loginItems)
-                    Label("History", systemImage: "clock.arrow.circlepath").tag(Destination.history)
-                }
-            }
-            .navigationSplitViewColumnWidth(min: 190, ideal: 210, max: 280)
+            Sidebar(selection: $model.destination)
+                .navigationSplitViewColumnWidth(min: Metrics.sidebar.min, ideal: Metrics.sidebar.ideal, max: Metrics.sidebar.max)
         } detail: {
             detail
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .fillsPane()
+                .background(Color.hydrantBackground)
+                .toolbarBackground(Color.hydrantBackground, for: .windowToolbar)
         }
-        .sheet(item: $model.pendingPlan) { CleanupReviewSheet(plan: $0) }
+        .foregroundStyle(Color.hydrantText)
+        .sheet(item: $model.pendingPlan) { CleanupReviewSheet(plan: $0, simulatesFirst: model.simulatesFirst) }
         .alert("Something went wrong", isPresented: $model.isShowingError) {
             Button("OK") {}
         } message: {
             Text(model.errorMessage ?? "")
         }
         .task { await model.start() }
+        // The Trash may have been emptied in the meantime.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in model.refreshVolume() }
     }
 
     @ViewBuilder private var detail: some View {
         switch model.destination ?? .overview {
-        case .overview: DashboardView()
-        case .cleanup(let section): CleanupView(section: section).id(section)
+        case .overview: OverviewView()
+        case .cleanup(let section): CleanupView(section: section)
         case .diskMap: DiskMapView()
         case .largeFiles: LargeFilesView()
         case .duplicates: DuplicatesView()
@@ -64,5 +48,54 @@ struct RootView: View {
         case .cloud: CloudView()
         case .loginItems: LoginItemsView()
         }
+    }
+}
+
+struct Sidebar: View {
+    @Binding var selection: Destination?
+
+    /// Every cleanup section belongs to the same row.
+    private var row: Binding<Destination?> {
+        Binding(get: { if case .cleanup = selection { .cleanup(nil) } else { selection } }, set: { selection = $0 })
+    }
+
+    var body: some View {
+        List(selection: row) {
+            item("Overview", "drop", .overview)
+            Section("Analysis") {
+                item("Disk Map", "chart.pie", .diskMap)
+                item("Large Files", "doc", .largeFiles)
+                item("Duplicates", "doc.on.doc", .duplicates)
+            }
+            Section("Cleanup") {
+                item("Cleanup", "sparkles", .cleanup(nil))
+                item("Applications", "square.grid.2x2", .applications)
+                item("Leftovers", "archivebox", .leftovers)
+            }
+            Section("Information") {
+                item("Disks and Backups", "externaldrive", .backups)
+                item("Cloud", "icloud", .cloud)
+                item("Login Items", "power", .loginItems)
+            }
+            Section("Activity") {
+                item("History", "clock.arrow.circlepath", .history)
+            }
+        }
+        .listStyle(.sidebar)
+        .scrollContentBackground(.hidden)
+        .background(Color.hydrantSidebar)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            HStack(spacing: Spacing.small) {
+                Image(nsImage: NSApplication.shared.applicationIconImage).resizable().frame(width: 32, height: 32).accessibilityHidden(true)
+                Text("Hydrant").font(.hydrant(15, .semibold))
+                Spacer()
+            }
+            .padding(.horizontal, Spacing.medium)
+            .padding(.bottom, Spacing.small)
+        }
+    }
+
+    private func item(_ title: LocalizedStringKey, _ symbol: String, _ destination: Destination) -> some View {
+        Label(title, systemImage: symbol).tag(destination)
     }
 }

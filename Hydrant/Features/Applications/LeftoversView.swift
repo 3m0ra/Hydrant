@@ -13,21 +13,13 @@ struct LeftoversView: View {
                 ProgressView("Comparing files with installed apps")
             } else if let leftovers = model.leftovers {
                 if leftovers.isEmpty {
-                    ContentUnavailableView {
-                        Label("No leftovers", systemImage: "checkmark.circle")
-                    } description: {
-                        Text("Hydrant found no files that certainly belong to a removed app.")
-                    } actions: {
+                    EmptyState(title: "No leftovers", symbol: "checkmark.circle", message: "Hydrant found no files that certainly belong to a removed app.") {
                         Button("Search Again") { Task { await model.findLeftovers() } }
                     }
                 } else { list(leftovers) }
             } else {
-                ContentUnavailableView {
-                    Label("Files of removed apps", systemImage: "puzzlepiece.extension")
-                } description: {
-                    Text("Looks for files named after apps that are no longer on this Mac. Anything recent or uncertain is left out.")
-                } actions: {
-                    Button("Search for Leftovers") { Task { await model.findLeftovers() } }.buttonStyle(.borderedProminent)
+                EmptyState(title: "Files of removed apps", symbol: "archivebox", message: "Looks for files named after apps that are no longer on this Mac. Anything recent or uncertain is left out.") {
+                    Button("Search for Leftovers") { Task { await model.findLeftovers() } }.buttonStyle(.hydrantPrimaryLarge)
                 }
             }
         }
@@ -49,20 +41,20 @@ struct LeftoversView: View {
                     }
                 } header: {
                     HStack {
-                        Text(leftover.bundleID)
+                        Image(systemName: "app.dashed").accessibilityHidden(true)
+                        Text(leftover.bundleID).textSelection(.enabled)
                         Spacer()
                         ByteText(leftover.bytes)
                     }
                 }
             }
-            Divider()
-            HStack {
-                Text("If you use one of these apps from an external disk, keep its files.").foregroundStyle(.secondary)
-                Spacer()
+            .scrollContentBackground(.hidden)
+            SelectionBar(count: items.count, bytes: items.reduce(0) { $0 + $1.estimatedBytes }) {
+                Text("If you use one of these apps from an external disk, keep its files.")
+            } actions: {
                 Button("Search Again") { Task { await model.findLeftovers() } }
-                Button("Review…") { model.review(items) }.buttonStyle(.borderedProminent).disabled(items.isEmpty)
+                ReviewButtons(items: items)
             }
-            .padding(Spacing.medium)
         }
     }
 }
